@@ -48,13 +48,14 @@ export function HeroSection({ categories, areas }: HeroSectionProps) {
   return (
     <div className="relative">
       {/* Full-Bleed Atmospheric Hero */}
-      <section className="relative min-h-[640px] xl:min-h-[705px] w-full overflow-hidden bg-canvas-hero flex items-center">
+      <section className="relative min-h-[655px] xl:min-h-[720px] w-full overflow-hidden bg-canvas-hero flex items-center">
         <Image
-          src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=2000&q=85"
-          alt="Smart waste collection and circular material recovery"
+          src="/hero-image.jpg"
+          alt="NexWaste collection vehicle on a dusk residential street"
           fill
           priority
-          className="object-cover object-[center_54%] opacity-55"
+          sizes="100vw"
+          className="object-cover object-[center_56%] opacity-95"
         />
 
         {/* Exact Figma Directional Hero Shade */}
@@ -62,7 +63,7 @@ export function HeroSection({ categories, areas }: HeroSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(3, 11, 23, 0.94) 0%, rgba(3, 11, 23, 0.78) 36%, rgba(3, 11, 23, 0.18) 80%), linear-gradient(180deg, rgba(5, 15, 32, 0.18) 0%, rgba(0, 0, 0, 0) 58%, rgba(5, 15, 32, 0.86) 100%)',
+              'linear-gradient(90deg, rgba(3, 11, 23, 0.92) 0%, rgba(3, 11, 23, 0.74) 33%, rgba(3, 11, 23, 0.137) 78%), linear-gradient(180deg, rgba(5, 15, 32, 0.14) 0%, rgba(0, 0, 0, 0) 60%, rgba(5, 15, 32, 0.686) 100%)',
           }}
         />
 

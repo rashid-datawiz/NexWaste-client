@@ -181,10 +181,10 @@ function LoginContent() {
         {/* Left Atmospheric Visual Panel (Figma .service-photo split card) */}
         <div className="relative hidden lg:flex lg:col-span-6 min-h-[620px] flex-col justify-end p-10 overflow-hidden bg-canvas-hero">
           <Image
-            src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=85"
-            alt="Circular recycling infrastructure"
+            src="/hero-image.jpg"
+            alt="NexWaste dusk residential collection operations"
             fill
-            className="object-cover object-center opacity-45 scale-105"
+            className="object-cover object-[68%_center] opacity-70"
             priority
           />
           <div

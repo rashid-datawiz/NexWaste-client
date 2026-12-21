@@ -65,10 +65,10 @@ export default function AboutPage() {
 
           <div className="lg:col-span-5 relative h-[360px] rounded-xl border border-[#243f64] overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=85"
+              src="/hero-image.jpg"
               alt="NexWaste circular recycling operations"
               fill
-              className="object-cover"
+              className="object-cover object-[70%_center]"
             />
             <div
               className="absolute inset-0"
