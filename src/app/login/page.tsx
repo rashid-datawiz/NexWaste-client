@@ -103,44 +103,55 @@ function LoginContent() {
   const onSubmit = async (values: LoginFormValues) => {
     setServerError(null);
 
-    const { error } = await authClient.signIn.email({
-      email: values.email,
-      password: values.password,
-    });
+    try {
+      const { error } = await authClient.signIn.email({
+        email: values.email,
+        password: values.password,
+      });
 
-    if (error) {
-      const msg = error.message ?? 'Invalid email or password.';
-      setServerError(msg);
-      toast.error(msg);
-      return;
-    }
+      if (error) {
+        const msg =
+          error.message ??
+          (error.status === 403
+            ? 'Access blocked by server (HTTP 403). Check that the NexWaste API is running on the configured port.'
+            : 'Invalid email or password.');
+        setServerError(msg);
+        toast.error(msg);
+        return;
+      }
 
-    await refreshJwtFromSession();
-    const profile = await refreshUser();
+      await refreshJwtFromSession();
+      const profile = await refreshUser();
 
-    if (!profile) {
+      if (!profile) {
+        const msg =
+          'Your session could not be verified. Check if your account is active and cookies are allowed.';
+        setServerError(msg);
+        toast.error(msg);
+        return;
+      }
+
+      toast.success(`Signed in as ${profile.name} (${profile.role})`);
+      const nextUrl = searchParams.get('next');
+      if (
+        nextUrl &&
+        nextUrl.startsWith('/') &&
+        !nextUrl.startsWith('//') &&
+        ((profile.role === 'CUSTOMER' && nextUrl.startsWith('/dashboard')) ||
+          (profile.role === 'OPERATOR' && nextUrl.startsWith('/operator')) ||
+          (profile.role === 'ADMIN' && nextUrl.startsWith('/admin')))
+      ) {
+        router.replace(nextUrl);
+        return;
+      }
+
+      router.replace(ROLE_REDIRECTS[profile.role]);
+    } catch {
       const msg =
-        'Your session could not be verified. Check if your account is active.';
+        'Unable to reach the NexWaste authentication server. Make sure the backend is running.';
       setServerError(msg);
       toast.error(msg);
-      return;
     }
-
-    toast.success(`Signed in as ${profile.name} (${profile.role})`);
-    const nextUrl = searchParams.get('next');
-    if (
-      nextUrl &&
-      nextUrl.startsWith('/') &&
-      !nextUrl.startsWith('//') &&
-      ((profile.role === 'CUSTOMER' && nextUrl.startsWith('/dashboard')) ||
-        (profile.role === 'OPERATOR' && nextUrl.startsWith('/operator')) ||
-        (profile.role === 'ADMIN' && nextUrl.startsWith('/admin')))
-    ) {
-      router.replace(nextUrl);
-      return;
-    }
-
-    router.replace(ROLE_REDIRECTS[profile.role]);
   };
 
   const handleGoogleSignIn = async () => {

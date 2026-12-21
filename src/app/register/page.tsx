@@ -127,7 +127,11 @@ export default function RegisterPage() {
         const msg =
           body?.message ??
           body?.error?.message ??
-          'Registration failed. This email may already be registered.';
+          (response.status === 403
+            ? 'Registration blocked by server (HTTP 403). Check that the NexWaste API is running on the configured port.'
+            : response.status === 422 || response.status === 409
+              ? 'This email is already registered. Please sign in instead.'
+              : `Registration failed (HTTP ${response.status}).`);
         setServerError(msg);
         toast.error(msg);
         return;
