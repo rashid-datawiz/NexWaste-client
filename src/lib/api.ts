@@ -8,10 +8,14 @@ import type {
   AdminDashboardData,
   AdminRequestDetails,
   ApiSuccessResponse,
+  CheckoutSessionResult,
   CollectionRequest,
+  CustomerDashboardData,
+  CustomerRequestDetails,
   NotificationItem,
   OperatorDetails,
   OperatorWithStats,
+  PaymentRecord,
   PaymentStatus,
   RecyclingCenter,
   RequestStatus,
@@ -288,5 +292,51 @@ export const adminApi = {
   rejectRequest: (id: string, rejectionReason: string) =>
     api.patch<AdminRequestDetails>(`/api/admin/requests/${id}/reject`, {
       rejectionReason,
+    }),
+};
+
+export const customerApi = {
+  getDashboard: () =>
+    api.get<CustomerDashboardData>('/api/customer/dashboard'),
+  createRequest: (payload: {
+    areaId: string;
+    pickupAddress: string;
+    preferredDate: string;
+    preferredTimeSlot: string;
+    instructions?: string;
+    items: Array<{
+      categoryId: string;
+      estimatedWeightKg: number;
+      description?: string;
+      wasteImage?: string | null;
+    }>;
+  }) => api.post<CustomerRequestDetails>('/api/customer/requests', payload),
+  listRequests: (
+    filter: {
+      search?: string;
+      status?: RequestStatus | '';
+      sortBy?: 'createdAt' | 'preferredDate' | 'estimatedFee' | 'finalFee' | 'status';
+      sortOrder?: 'asc' | 'desc';
+      page?: number;
+      limit?: number;
+    } = {}
+  ) =>
+    api.get<CollectionRequest[]>(
+      `/api/customer/requests${toQueryString(filter)}`
+    ),
+  getRequest: (id: string) =>
+    api.get<CustomerRequestDetails>(`/api/customer/requests/${id}`),
+  cancelRequest: (id: string) =>
+    api.patch<CustomerRequestDetails>(`/api/customer/requests/${id}/cancel`),
+  listPayments: (page = 1, limit = 10) =>
+    api.get<PaymentRecord[]>(
+      `/api/customer/payments${toQueryString({ page, limit })}`
+    ),
+};
+
+export const paymentApi = {
+  createCheckoutSession: (requestId: string) =>
+    api.post<CheckoutSessionResult>('/api/payments/create-checkout-session', {
+      requestId,
     }),
 };

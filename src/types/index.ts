@@ -257,3 +257,27 @@ export interface OperatorDetails extends OperatorWithStats {
 export interface AdminRequestDetails extends CollectionRequest {
   payments?: PaymentRecord[];
 }
+
+// --- Customer Module Types ---
+
+export interface CustomerDashboardData {
+  summary: {
+    totalRequests: number;
+    pendingRequests: number;
+    scheduledPickups: number;
+    completedCollections: number;
+    totalWasteCollectedKg: number;
+    totalAmountPaid: number;
+  };
+  statusOverview: Record<RequestStatus, number>;
+  recentRequests: CollectionRequest[];
+}
+
+export interface CustomerRequestDetails extends CollectionRequest {
+  payments?: PaymentRecord[];
+}
+
+export interface CheckoutSessionResult {
+  sessionId: string;
+  url: string;
+}
