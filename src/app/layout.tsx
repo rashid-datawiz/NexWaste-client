@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { Toaster } from 'sonner';
+import { AiChatWidget } from '@/components/ai/ai-chat-widget';
 import { AuthProvider } from '@/providers/auth-provider';
 import './globals.css';
 
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-canvas text-ink selection:bg-brand-green/25">
         <AuthProvider>
           {children}
+          <AiChatWidget />
           <Toaster
             theme="dark"
             position="top-right"
