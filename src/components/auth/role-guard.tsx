@@ -31,9 +31,9 @@ export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
 
   if (isLoading) {
     return (
-      <div className="min-h-[65vh] flex flex-col items-center justify-center gap-4 px-4">
-        <div className="h-9 w-9 rounded-full border-2 border-line-bright border-t-brand-green animate-spin" />
-        <p className="text-xs uppercase tracking-[1.8px] text-ink-muted">
+      <div className="min-h-[65vh] flex flex-col items-center justify-center gap-4 bg-eco-mist px-4">
+        <div className="h-10 w-10 rounded-full border-2 border-[#d3e5d8] border-t-forest-mid animate-spin" />
+        <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-forest">
           Verifying workspace credentials...
         </p>
       </div>

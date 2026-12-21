@@ -119,7 +119,8 @@ function LoginContent() {
     const profile = await refreshUser();
 
     if (!profile) {
-      const msg = 'Your session could not be verified. Check if your account is active.';
+      const msg =
+        'Your session could not be verified. Check if your account is active.';
       setServerError(msg);
       toast.error(msg);
       return;
@@ -171,232 +172,252 @@ function LoginContent() {
   };
 
   return (
-    <section className="nw-container py-12 lg:py-16">
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-xl border border-[#223655] bg-canvas-card shadow-shell"
-      >
-        {/* Left Atmospheric Visual Panel (Figma .service-photo split card) */}
-        <div className="relative hidden lg:flex lg:col-span-6 min-h-[620px] flex-col justify-end p-10 overflow-hidden bg-canvas-hero">
-          <Image
-            src="/hero-image.jpg"
-            alt="NexWaste dusk residential collection operations"
-            fill
-            className="object-cover object-[68%_center] opacity-70"
-            priority
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(5,17,35,0.35) 0%, rgba(5,17,35,0.78) 58%, rgba(5,17,35,0.97) 100%)',
-            }}
-          />
+    <div className="bg-eco-mist py-12 lg:py-18 border-b border-[#e2ece5]">
+      <section className="nw-container">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[3px] border border-[#d6e5db] bg-white shadow-shell"
+        >
+          {/* Left Editorial Forest Visual Panel */}
+          <div className="relative hidden lg:flex lg:col-span-6 min-h-[640px] flex-col justify-end p-11 overflow-hidden bg-forest">
+            <Image
+              src="/hero-image.jpg"
+              alt="NexWaste dusk residential collection operations"
+              fill
+              className="object-cover object-[68%_center] opacity-65"
+              priority
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(180deg, rgba(4,51,29,0.38) 0%, rgba(4,51,29,0.82) 56%, rgba(4,43,24,0.97) 100%)',
+              }}
+            />
+            <div className="absolute inset-0 nw-dot-matrix opacity-40 pointer-events-none" />
 
-          <div className="relative z-10 space-y-5">
-            <span className="nw-eyebrow">Role-Based Workspace</span>
-            <h1 className="font-display text-[42px] leading-[1.06] tracking-[-0.9px] text-ink">
-              Operational Clarity.{' '}
-              <em className="font-normal text-brand-mint">Accountable Teams.</em>
-            </h1>
-            <p className="max-w-md text-[13px] leading-[1.85] text-ink-muted">
-              Sign in to request scheduled waste pickups, manage field collection
-              routes, verify per-kilogram sorting, or oversee city-wide recycling
-              metrics.
-            </p>
+            <div className="relative z-10 space-y-5">
+              <span className="nw-eyebrow nw-eyebrow-light">
+                Role-Based Workspace
+              </span>
+              <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-[-0.03em] text-white">
+                Operational Clarity.{' '}
+                <span className="text-eco-lime">Accountable Teams.</span>
+              </h1>
+              <p className="max-w-md text-[14px] leading-[1.8] text-white/80">
+                Sign in to request scheduled waste pickups, manage field
+                collection routes, verify per-kilogram sorting, or oversee
+                city-wide recycling metrics.
+              </p>
 
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#1d3557]">
-              <div>
-                <p className="font-display text-2xl text-ink">3 Roles</p>
-                <p className="text-[10px] uppercase tracking-[1.4px] text-ink-muted">
-                  Strict RBAC Guards
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-brand-mint">JWKS</p>
-                <p className="text-[10px] uppercase tracking-[1.4px] text-ink-muted">
-                  Verified Bearer Auth
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-ink">100%</p>
-                <p className="text-[10px] uppercase tracking-[1.4px] text-ink-muted">
-                  Traceable Weights
-                </p>
+              <div className="grid grid-cols-3 gap-4 pt-5 border-t border-white/15">
+                <div>
+                  <p className="text-2xl font-extrabold tracking-tight text-white">
+                    3 Roles
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/65">
+                    Strict RBAC Guards
+                  </p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold tracking-tight text-eco-lime">
+                    JWKS
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/65">
+                    Verified Bearer Auth
+                  </p>
+                </div>
+                <div>
+                  <p className="text-2xl font-extrabold tracking-tight text-white">
+                    100%
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white/65">
+                    Traceable Weights
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Engineered Form Panel */}
-        <div
-          className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center"
-          style={{
-            background: 'linear-gradient(135deg, #0d2a4e 0%, #081a32 100%)',
-          }}
-        >
-          <div className="max-w-md w-full mx-auto space-y-6">
-            <div>
-              <span className="nw-eyebrow">Workspace Access</span>
-              <h2 className="mt-2 font-display text-[38px] leading-[1.08] tracking-[-0.8px] text-ink">
-                Welcome Back.
-              </h2>
-              <p className="mt-1.5 text-[13px] text-ink-muted">
-                Sign in with your credentials or Google account to enter your
-                role-specific dashboard.
+          {/* Right Crisp Editorial White Form Panel */}
+          <div className="lg:col-span-6 p-7 sm:p-11 lg:p-13 flex flex-col justify-center bg-white">
+            <div className="max-w-md w-full mx-auto space-y-6">
+              <div>
+                <span className="nw-eyebrow">Workspace Access</span>
+                <h2 className="mt-2.5 text-[34px] sm:text-[38px] font-extrabold leading-[1.08] tracking-[-0.03em] text-forest">
+                  Welcome Back.
+                </h2>
+                <p className="mt-2 text-[14px] text-ink-muted">
+                  Sign in with your credentials or Google account to enter your
+                  role-specific dashboard.
+                </p>
+              </div>
+
+              {serverError && (
+                <div className="flex items-start gap-2.5 rounded-[3px] border border-red-200 bg-red-50 p-3.5 text-xs font-medium text-red-700">
+                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-600" />
+                  <span>{serverError}</span>
+                </div>
+              )}
+
+              {/* Google OAuth Button */}
+              <button
+                type="button"
+                disabled={googleLoading || isSubmitting}
+                onClick={handleGoogleSignIn}
+                className="flex w-full min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] border border-[#cbd8d0] bg-white px-4 py-2.5 text-[13px] font-bold text-forest hover:border-forest hover:bg-eco-mist transition-all disabled:opacity-50 cursor-pointer"
+              >
+                {googleLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin text-forest-mid" />
+                ) : (
+                  <GoogleIcon />
+                )}
+                <span>Continue with Google</span>
+              </button>
+
+              <div className="relative flex items-center py-0.5">
+                <div className="flex-grow border-t border-[#e2ece5]" />
+                <span className="mx-3 shrink-0 text-[10.5px] font-bold uppercase tracking-[0.15em] text-ink-muted">
+                  Or Email &amp; Password
+                </span>
+                <div className="flex-grow border-t border-[#e2ece5]" />
+              </div>
+
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="space-y-4"
+                noValidate
+              >
+                <div>
+                  <label
+                    htmlFor="login-email"
+                    className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-forest mb-1.5"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    id="login-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@example.com"
+                    {...register('email')}
+                    className="nw-input"
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs font-medium text-red-600">
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="login-password"
+                    className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-forest mb-1.5"
+                  >
+                    Password *
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="login-password"
+                      type={showPassword ? 'text' : 'password'}
+                      autoComplete="current-password"
+                      placeholder="••••••••"
+                      {...register('password')}
+                      className="nw-input pr-10"
+                    />
+                    <button
+                      type="button"
+                      aria-label={
+                        showPassword ? 'Hide password' : 'Show password'
+                      }
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-forest cursor-pointer"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p className="mt-1 text-xs font-medium text-red-600">
+                      {errors.password.message}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting || googleLoading}
+                  className="nw-btn-green w-full !min-h-[48px] disabled:opacity-55 cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Authenticating...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Sign In to Workspace</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {/* 1-Click Evaluator Demo Credentials Bar */}
+              <div className="rounded-[3px] border border-[#cde0d3] bg-eco-mist p-4 space-y-2.5">
+                <div className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-forest">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5 text-forest-mid" />
+                    Quick Demo Fill
+                  </span>
+                  <span className="text-ink-muted font-bold">
+                    1-Click Test Roles
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {DEMO_ACCOUNTS.map((demo) => (
+                    <button
+                      key={demo.label}
+                      type="button"
+                      onClick={() =>
+                        fillDemo(demo.email, demo.password, demo.label)
+                      }
+                      className="rounded-[2.5px] border border-[#bfd5c6] bg-white px-2.5 py-2 text-xs font-extrabold text-forest hover:border-forest hover:bg-eco-light/50 transition-colors cursor-pointer"
+                    >
+                      {demo.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 text-xs text-ink-muted border-t border-[#e2ece5]">
+                <span>New household or business?</span>
+                <Link
+                  href="/register"
+                  className="font-extrabold text-forest hover:text-forest-mid transition-colors inline-flex items-center gap-1"
+                >
+                  Create Customer Account
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <p className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-ink-muted">
+                <Lock className="h-3.5 w-3.5 text-forest-mid" />
+                <span>
+                  Protected by Better Auth JWKS &amp; Role-Based Access Control
+                </span>
               </p>
             </div>
-
-            {serverError && (
-              <div className="flex items-start gap-2.5 rounded-md border border-[#6b2834] bg-[#261019]/90 p-3 text-xs text-[#f6a59e]">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                <span>{serverError}</span>
-              </div>
-            )}
-
-            {/* Google OAuth Button */}
-            <button
-              type="button"
-              disabled={googleLoading || isSubmitting}
-              onClick={handleGoogleSignIn}
-              className="flex w-full min-h-[46px] items-center justify-center gap-2.5 rounded-[5px] border border-[#3a5c84] bg-[#071932]/85 px-4 py-2.5 text-xs font-medium text-ink hover:border-brand-green hover:bg-[#0a2242] transition-all disabled:opacity-50 cursor-pointer"
-            >
-              {googleLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin text-brand-green" />
-              ) : (
-                <GoogleIcon />
-              )}
-              <span>Continue with Google</span>
-            </button>
-
-            <div className="relative flex items-center py-1">
-              <div className="flex-grow border-t border-[#1f3b5f]" />
-              <span className="mx-3 shrink-0 text-[10px] uppercase tracking-[1.6px] text-ink-muted">
-                Or Email &amp; Password
-              </span>
-              <div className="flex-grow border-t border-[#1f3b5f]" />
-            </div>
-
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-              <div>
-                <label
-                  htmlFor="login-email"
-                  className="block text-[10.5px] font-medium uppercase tracking-[1.5px] text-[#c0c8d2] mb-1.5"
-                >
-                  Email Address *
-                </label>
-                <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  {...register('email')}
-                  className="nw-input"
-                />
-                {errors.email && (
-                  <p className="mt-1 text-xs text-[#f28b82]">{errors.email.message}</p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="login-password"
-                  className="block text-[10.5px] font-medium uppercase tracking-[1.5px] text-[#c0c8d2] mb-1.5"
-                >
-                  Password *
-                </label>
-                <div className="relative">
-                  <input
-                    id="login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
-                    placeholder="••••••••"
-                    {...register('password')}
-                    className="nw-input pr-10"
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink cursor-pointer"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
-                {errors.password && (
-                  <p className="mt-1 text-xs text-[#f28b82]">
-                    {errors.password.message}
-                  </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting || googleLoading}
-                className="nw-btn-green w-full !min-h-[47px] !text-[12.5px] disabled:opacity-55 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Authenticating...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In to Workspace</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </form>
-
-            {/* 1-Click Evaluator Demo Credentials Bar */}
-            <div className="rounded-lg border border-[#1e3a5f] bg-[#061427]/85 p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[1.4px] text-brand-mintSoft">
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3 w-3 text-brand-green" />
-                  Quick Demo Fill
-                </span>
-                <span className="text-ink-muted">1-Click Test Roles</span>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {DEMO_ACCOUNTS.map((demo) => (
-                  <button
-                    key={demo.label}
-                    type="button"
-                    onClick={() => fillDemo(demo.email, demo.password, demo.label)}
-                    className="rounded border border-[#294970] bg-[#0a1f3d] px-2.5 py-1.5 text-[11px] font-medium text-ink-body hover:border-brand-green hover:text-brand-mintSoft transition-colors cursor-pointer"
-                  >
-                    {demo.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 text-xs text-ink-muted border-t border-[#1c3556]">
-              <span>New household or business?</span>
-              <Link
-                href="/register"
-                className="font-medium text-brand-mintSoft hover:text-brand-green transition-colors inline-flex items-center gap-1"
-              >
-                Create Customer Account
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-
-            <p className="flex items-center justify-center gap-1.5 text-[10.5px] text-[#7b90a8]">
-              <Lock className="h-3 w-3 text-brand-green" />
-              <span>Protected by Better Auth JWKS &amp; Role-Based Access Control</span>
-            </p>
           </div>
-        </div>
-      </motion.div>
-    </section>
+        </motion.div>
+      </section>
+    </div>
   );
 }
 
@@ -405,8 +426,8 @@ export default function LoginPage() {
     <PublicShell>
       <Suspense
         fallback={
-          <div className="min-h-[65vh] flex items-center justify-center">
-            <ShieldCheck className="h-7 w-7 text-brand-green animate-pulse" />
+          <div className="min-h-[65vh] flex items-center justify-center bg-eco-mist">
+            <ShieldCheck className="h-7 w-7 text-forest-mid animate-pulse" />
           </div>
         }
       >

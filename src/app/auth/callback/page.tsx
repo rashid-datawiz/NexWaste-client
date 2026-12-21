@@ -40,31 +40,34 @@ export default function AuthCallbackPage() {
   }, [refreshUser, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-canvas px-4">
-      <div className="w-full max-w-md rounded-xl border border-line-card bg-canvas-card p-8 text-center space-y-5">
+    <div className="min-h-screen flex items-center justify-center bg-eco-mist px-4">
+      <div className="w-full max-w-md nw-card p-9 text-center space-y-5">
         <div className="flex justify-center">
-          <NexWasteLogo size="md" href={undefined} />
+          <NexWasteLogo size="md" variant="light" href={undefined} />
         </div>
 
         {errorMessage ? (
           <>
-            <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#5d2630] bg-[#241018] text-[#f28b82]">
+            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-600">
               <AlertCircle className="h-5 w-5" />
             </div>
-            <p className="text-sm text-ink-body">{errorMessage}</p>
+            <p className="text-sm leading-relaxed text-ink-body">
+              {errorMessage}
+            </p>
             <Link href="/login" className="nw-btn-green w-full">
               Return to Sign In
             </Link>
           </>
         ) : (
           <>
-            <div className="mx-auto h-9 w-9 rounded-full border-2 border-line-bright border-t-brand-green animate-spin" />
+            <div className="mx-auto h-10 w-10 rounded-full border-2 border-[#d3e5d8] border-t-forest-mid animate-spin" />
             <div>
-              <h1 className="font-display text-2xl text-ink">
+              <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-forest">
                 Finalizing Secure Session
               </h1>
-              <p className="mt-1 text-xs text-ink-muted">
-                Syncing your role permissions and redirecting to your workspace...
+              <p className="mt-1.5 text-xs font-medium text-ink-muted">
+                Syncing your role permissions and redirecting to your
+                workspace...
               </p>
             </div>
           </>

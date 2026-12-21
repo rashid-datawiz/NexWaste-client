@@ -12,30 +12,34 @@ export default function AccessDeniedPage() {
 
   return (
     <PublicShell>
-      <section className="nw-container py-20 flex items-center justify-center">
-        <div className="max-w-lg w-full rounded-xl border border-[#532635] bg-canvas-card p-10 text-center space-y-5">
-          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#6e2d3e] bg-[#28111b] text-[#f28b82]">
-            <ShieldAlert className="h-5 w-5" />
-          </span>
-          <span className="nw-eyebrow justify-center !text-[#f28b82]">
-            403 · Access Denied
-          </span>
-          <h1 className="font-display text-4xl text-ink">
-            Restricted Role Boundary.
-          </h1>
-          <p className="text-xs leading-relaxed text-ink-muted">
-            Your current role{user ? ` (${user.role})` : ''} does not have
-            authorization to open this workspace. Role boundaries are strictly
-            enforced across all NexWaste dashboards and APIs.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link href={safeHref} className="nw-btn-green">
-              <span>{user ? 'Go to My Workspace' : 'Return Home'}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+      <div className="bg-eco-mist py-20 lg:py-24 border-b border-[#e2ece5]">
+        <section className="nw-container flex items-center justify-center">
+          <div className="max-w-lg w-full nw-card p-10 sm:p-12 text-center space-y-5">
+            <span className="mx-auto inline-flex h-13 w-13 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-600">
+              <ShieldAlert className="h-5 w-5" />
+            </span>
+            <div className="flex justify-center">
+              <span className="nw-eyebrow !text-red-700">
+                403 · Access Denied
+              </span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-forest">
+              Restricted Role Boundary.
+            </h1>
+            <p className="text-sm leading-relaxed text-ink-muted">
+              Your current role{user ? ` (${user.role})` : ''} does not have
+              authorization to open this workspace. Role boundaries are strictly
+              enforced across all NexWaste dashboards and APIs.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link href={safeHref} className="nw-btn-green">
+                <span>{user ? 'Go to My Workspace' : 'Return Home'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </PublicShell>
   );
 }
