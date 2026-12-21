@@ -5,10 +5,18 @@ import {
   setStoredJwt,
 } from './auth-client';
 import type {
+  AdminDashboardData,
+  AdminRequestDetails,
   ApiSuccessResponse,
+  CollectionRequest,
   NotificationItem,
+  OperatorDetails,
+  OperatorWithStats,
+  PaymentStatus,
   RecyclingCenter,
+  RequestStatus,
   ServiceArea,
+  UploadedImageResult,
   UserProfile,
   WasteCategory,
 } from '@/types';
@@ -132,5 +140,153 @@ export const aiApi = {
     api.post<{ reply: string; model: string }>('/api/ai/chat', {
       message,
       history,
+    }),
+};
+
+export const uploadApi = {
+  image: (
+    file: File,
+    folder: 'categories' | 'profiles' | 'waste' | 'proofs' | 'general' = 'general'
+  ) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return api.post<UploadedImageResult>(`/api/upload?folder=${folder}`, formData);
+  },
+};
+
+function toQueryString(params: Record<string, string | number | boolean | undefined>) {
+  const qs = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== '') {
+      qs.set(key, String(value));
+    }
+  }
+  const str = qs.toString();
+  return str ? `?${str}` : '';
+}
+
+export const adminApi = {
+  getDashboard: () => api.get<AdminDashboardData>('/api/admin/dashboard'),
+
+  // Categories
+  listCategories: (filter: { search?: string; isActive?: boolean } = {}) =>
+    api.get<WasteCategory[]>(`/api/admin/categories${toQueryString(filter)}`),
+  createCategory: (payload: {
+    name: string;
+    slug?: string;
+    description: string;
+    image: string;
+    acceptedExamples: string[];
+    pricePerKg: number;
+    isActive: boolean;
+  }) => api.post<WasteCategory>('/api/admin/categories', payload),
+  updateCategory: (
+    id: string,
+    payload: Partial<{
+      name: string;
+      slug: string;
+      description: string;
+      image: string;
+      acceptedExamples: string[];
+      pricePerKg: number;
+      isActive: boolean;
+    }>
+  ) => api.patch<WasteCategory>(`/api/admin/categories/${id}`, payload),
+  deleteCategory: (id: string) =>
+    api.delete<WasteCategory>(`/api/admin/categories/${id}`),
+
+  // Service Areas
+  listAreas: (filter: { search?: string; city?: string; isActive?: boolean } = {}) =>
+    api.get<ServiceArea[]>(`/api/admin/areas${toQueryString(filter)}`),
+  createArea: (payload: {
+    name: string;
+    city: string;
+    description?: string;
+    isActive: boolean;
+  }) => api.post<ServiceArea>('/api/admin/areas', payload),
+  updateArea: (
+    id: string,
+    payload: Partial<{
+      name: string;
+      city: string;
+      description: string;
+      isActive: boolean;
+    }>
+  ) => api.patch<ServiceArea>(`/api/admin/areas/${id}`, payload),
+  deleteArea: (id: string) =>
+    api.delete<ServiceArea>(`/api/admin/areas/${id}`),
+
+  // Recycling Centers
+  listRecyclingCenters: (filter: { search?: string; isActive?: boolean } = {}) =>
+    api.get<RecyclingCenter[]>(
+      `/api/admin/recycling-centers${toQueryString(filter)}`
+    ),
+  createRecyclingCenter: (payload: {
+    name: string;
+    address: string;
+    isActive: boolean;
+  }) => api.post<RecyclingCenter>('/api/admin/recycling-centers', payload),
+  updateRecyclingCenter: (
+    id: string,
+    payload: Partial<{ name: string; address: string; isActive: boolean }>
+  ) =>
+    api.patch<RecyclingCenter>(`/api/admin/recycling-centers/${id}`, payload),
+  deleteRecyclingCenter: (id: string) =>
+    api.delete<RecyclingCenter>(`/api/admin/recycling-centers/${id}`),
+
+  // Operators
+  listOperators: (filter: { search?: string; isActive?: boolean } = {}) =>
+    api.get<OperatorWithStats[]>(
+      `/api/admin/operators${toQueryString(filter)}`
+    ),
+  getOperator: (id: string) =>
+    api.get<OperatorDetails>(`/api/admin/operators/${id}`),
+  createOperator: (payload: {
+    name: string;
+    email: string;
+    phone: string;
+    password: string;
+    image?: string | null;
+  }) => api.post<OperatorWithStats>('/api/admin/operators', payload),
+  updateOperator: (
+    id: string,
+    payload: Partial<{
+      name: string;
+      phone: string;
+      image: string | null;
+      isActive: boolean;
+    }>
+  ) => api.patch<OperatorWithStats>(`/api/admin/operators/${id}`, payload),
+  deleteOperator: (id: string) =>
+    api.delete<UserProfile>(`/api/admin/operators/${id}`),
+
+  // Collection Requests
+  listRequests: (
+    filter: {
+      search?: string;
+      status?: RequestStatus | '';
+      paymentStatus?: PaymentStatus | '';
+      sortBy?: 'createdAt' | 'preferredDate' | 'estimatedFee' | 'finalFee' | 'status';
+      sortOrder?: 'asc' | 'desc';
+      page?: number;
+      limit?: number;
+    } = {}
+  ) =>
+    api.get<CollectionRequest[]>(
+      `/api/admin/requests${toQueryString(filter)}`
+    ),
+  getRequest: (id: string) =>
+    api.get<AdminRequestDetails>(`/api/admin/requests/${id}`),
+  approveRequest: (id: string, operatorId: string) =>
+    api.patch<AdminRequestDetails>(`/api/admin/requests/${id}/approve`, {
+      operatorId,
+    }),
+  reassignRequest: (id: string, operatorId: string) =>
+    api.patch<AdminRequestDetails>(`/api/admin/requests/${id}/reassign`, {
+      operatorId,
+    }),
+  rejectRequest: (id: string, rejectionReason: string) =>
+    api.patch<AdminRequestDetails>(`/api/admin/requests/${id}/reject`, {
+      rejectionReason,
     }),
 };

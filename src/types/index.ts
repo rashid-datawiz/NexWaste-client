@@ -159,3 +159,101 @@ export interface ApiSuccessResponse<T> {
   action?: string;
   message?: string;
 }
+
+// --- Admin Module Types ---
+
+export interface UploadedImageResult {
+  url: string;
+  publicId: string;
+  width: number;
+  height: number;
+  format: string;
+  bytes: number;
+}
+
+export interface AdminDashboardSummary {
+  totalCustomers: number;
+  totalOperators: number;
+  totalCollectionRequests: number;
+  pendingRequests: number;
+  scheduledPickups: number;
+  completedRequests: number;
+  totalWasteCollectedKg: number;
+  totalRecycledWasteKg: number;
+  totalRevenue: number;
+}
+
+export interface AdminDashboardAnalytics {
+  wasteByCategory: Array<{
+    categoryId: string;
+    categoryName: string;
+    totalCollectedWeightKg: number;
+    recyclableWeightKg: number;
+    nonRecyclableWeightKg: number;
+    itemCount: number;
+  }>;
+  recycledVsNonRecyclable: {
+    recyclableWeightKg: number;
+    nonRecyclableWeightKg: number;
+    totalProcessedWeightKg: number;
+    recyclingRatePercent: number;
+  };
+  monthlyCollectionStats: Array<{
+    month: string;
+    totalRequests: number;
+    completedRequests: number;
+    collectedWeightKg: number;
+    recyclableWeightKg: number;
+  }>;
+  monthlyRevenue: Array<{
+    month: string;
+    revenue: number;
+    paymentCount: number;
+  }>;
+  areaWiseStats: Array<{
+    areaId: string;
+    areaName: string;
+    city: string;
+    totalRequests: number;
+    completedRequests: number;
+    totalCollectedWeightKg: number;
+  }>;
+  recyclingCenterPerformance: Array<{
+    centerId: string;
+    centerName: string;
+    address: string;
+    processedItems: number;
+    recyclableWeightKg: number;
+    nonRecyclableWeightKg: number;
+    totalProcessedWeightKg: number;
+  }>;
+  requestStatusDistribution: Array<{
+    status: RequestStatus;
+    count: number;
+  }>;
+}
+
+export interface AdminDashboardData {
+  generatedAt: string;
+  summary: AdminDashboardSummary;
+  analytics: AdminDashboardAnalytics;
+}
+
+export interface OperatorStats {
+  totalAssigned: number;
+  activeAssigned: number;
+  completedCount: number;
+  totalCollectedWeightKg: number;
+}
+
+export interface OperatorWithStats extends UserProfile {
+  stats: OperatorStats;
+}
+
+export interface OperatorDetails extends OperatorWithStats {
+  assignedRequests: CollectionRequest[];
+}
+
+export interface AdminRequestDetails extends CollectionRequest {
+  payments?: PaymentRecord[];
+}
