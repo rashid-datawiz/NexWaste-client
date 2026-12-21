@@ -1,194 +1,211 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
-  BadgeCheck,
-  FileCheck2,
-  LockKeyhole,
-  RefreshCw,
-  Scale,
-  ShieldCheck,
-  Wifi,
+  ArrowRight,
+  Building2,
+  Check,
+  Cpu,
+  Home,
+  Store,
 } from 'lucide-react';
 
-const BENEFITS = [
-  {
-    eyebrow: 'PRICE INTEGRITY',
-    title: 'Locked Unit-Price Snapshots',
-    description:
-      'Every request locks the per-kilogram category rate at submission time. Even if catalog pricing changes later, your scheduled order stays protected.',
-    icon: LockKeyhole,
-  },
-  {
-    eyebrow: 'CALIBRATED BILLING',
-    title: 'Pay Strictly for Actual Weight',
-    description:
-      'Initial estimates are for route planning only. Your final fee is computed on the backend from actual collected kilograms—never arbitrary operator edits.',
-    icon: Scale,
-  },
-  {
-    eyebrow: 'CRYPTOGRAPHIC PAYMENTS',
-    title: 'Verified Stripe Checkout',
-    description:
-      'Payments are confirmed exclusively through signed server-to-server webhooks with strict idempotency—eliminating duplicate charges.',
-    icon: ShieldCheck,
-  },
-  {
-    eyebrow: 'CLOSED-LOOP PROOF',
-    title: 'Audited Material Recovery',
-    description:
-      'Operators log recyclable versus non-recyclable weights enforced by exact mass-balance validation before any request can be marked completed.',
-    icon: BadgeCheck,
-  },
+const CHECK_POINTS = [
+  'Unit-price snapshots locked on submission',
+  'Backend-computed actual-weight fees',
+  'Idempotent raw-body Stripe verification',
+  'Exact mass-balance recycling validation',
 ] as const;
 
-const GOVERNANCE_PILLARS = [
+const IMPACT_STATS = [
+  { value: '98.4%', label: 'Scheduled pickup reliability' },
+  { value: '12k+', label: 'Kilograms diverted from landfill' },
+  { value: '0.1 kg', label: 'Calibrated weighing resolution' },
+  { value: '24/7', label: 'Portal & Gemini AI support' },
+] as const;
+
+const SECTORS = [
   {
-    title: 'Human-Verified Collections',
-    quote: 'Technology dispatches. Certified operators confirm on site.',
-    icon: FileCheck2,
+    title: 'Households & Estates',
+    detail:
+      'Convenient multi-stream doorstep pickups for apartments, gated communities, and family homes.',
+    icon: Home,
   },
   {
-    title: 'Strict Ownership Boundaries',
-    quote: 'Customers and operators access only their own verified records.',
-    icon: LockKeyhole,
+    title: 'Offices & Campuses',
+    detail:
+      'Scheduled paper, corrugated packaging, and IT e-waste recovery with full audit receipts.',
+    icon: Building2,
   },
   {
-    title: 'Idempotent Ledger Integrity',
-    quote: 'Every status transition and transaction is audit-consistent.',
-    icon: RefreshCw,
+    title: 'Retail & Hospitality',
+    detail:
+      'High-frequency glass, aluminum, and rigid plastic collection tailored to commercial volumes.',
+    icon: Store,
+  },
+  {
+    title: 'Electronics & E-Waste',
+    detail:
+      'Certified dismantling and precious-metal recovery for retired laptops, cables, and appliances.',
+    icon: Cpu,
   },
 ] as const;
 
 export function WhyChooseSection() {
   return (
-    <div className="space-y-0">
-      {/* Main Why Choose Us Grid */}
-      <section className="nw-container py-20 lg:py-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div className="space-y-2.5 max-w-2xl">
-            <span className="nw-eyebrow">Why Choose NexWaste</span>
-            <h2 className="font-display font-medium text-[36px] sm:text-[46px] leading-[1.08] tracking-[-0.9px] text-ink">
-              Engineered for Fairness.{' '}
-              <em className="font-normal text-[#c8cfd8]">
-                Built for Accountability.
-              </em>
-            </h2>
-          </div>
-
-          <p className="max-w-md text-[12.5px] leading-[1.85] text-ink-muted">
-            Conventional waste pickups rely on guesswork and opaque flat fees.
-            NexWaste replaces uncertainty with measured weights, locked rates,
-            and verifiable recycling outcomes.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {BENEFITS.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
-                className="nw-card p-6 flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[9.5px] font-semibold uppercase tracking-[1.6px] text-[#7dd78a]">
-                      {item.eyebrow}
-                    </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[5px] border border-[#25446b] bg-[#0a2140] text-brand-green">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <h3 className="font-display font-medium text-[25px] leading-[1.12] text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs leading-[1.8] text-ink-muted">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[#182c48] flex items-center justify-between text-[10px] uppercase tracking-[1.4px] text-[#6d87a8]">
-                  <span>Server-Enforced</span>
-                  <span className="text-brand-mintSoft">Active ✓</span>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Full-Bleed Reliability Band (Figma .offline-band) */}
-      <section
-        className="border-y border-[#235382] py-9"
-        style={{
-          background: 'linear-gradient(110deg, #092c55 0%, #081c36 100%)',
-        }}
-      >
-        <div className="nw-container flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-green/40 bg-[#0b2a3e] text-brand-green">
-              <Wifi className="h-4 w-4" />
-            </span>
-            <span className="h-px w-5 bg-brand-green/50" />
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-green/40 bg-[#0b2a3e] text-brand-green">
-              <RefreshCw className="h-4 w-4" />
-            </span>
-            <span className="h-px w-5 bg-brand-green/50" />
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-green/40 bg-[#0b2a3e] text-brand-green">
-              <ShieldCheck className="h-4 w-4" />
-            </span>
-          </div>
-
-          <div className="flex-1 max-w-2xl">
-            <p className="text-[9.5px] font-semibold uppercase tracking-[1.7px] text-brand-green">
-              Idempotent · Always Verifiable
-            </p>
-            <h3 className="mt-1 font-display text-[28px] leading-[1.12] text-ink">
-              Zero duplicate bills. Zero unverified weight edits.
-            </h3>
-            <p className="mt-1 text-xs text-ink-body">
-              Every payment session, webhook signature, and recycling split is
-              validated server-side before updating your permanent ledger.
-            </p>
-          </div>
-
-          <div className="hidden xl:block text-right">
-            <span className="rounded border border-[#356396] bg-[#071c36]/70 px-3 py-1.5 text-[9.5px] font-semibold uppercase tracking-[1.6px] text-[#b4c8e0]">
-              Built for Real-World Operations
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3-Column Trust & Governance Cards (Figma .trust-cards) */}
-      <section className="nw-container pt-9 pb-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {GOVERNANCE_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.title}
-                className="rounded-[6px] border border-[#182b48] bg-canvas-cardSm p-5 flex items-start gap-3.5"
-              >
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#25446b] bg-[#0a1e3a] text-brand-green mt-0.5">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <div>
-                  <h4 className="text-xs font-semibold text-ink-body">
-                    {pillar.title}
-                  </h4>
-                  <p className="mt-1 font-display italic text-[17px] text-ink-muted">
-                    “{pillar.quote}”
-                  </p>
-                </div>
+    <div>
+      {/* Editorial Asymmetric 2-Column About/Why Split (donor-self #about) */}
+      <section className="bg-white py-24 lg:py-28">
+        <div className="nw-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          {/* Left Framed Image + Floating Dark Forest Metric Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-6 relative pb-6 sm:pb-10"
+          >
+            <div className="relative w-full sm:w-[90%] h-[420px] sm:h-[500px] bg-eco-light p-3">
+              <div className="relative h-full w-full overflow-hidden group">
+                <Image
+                  src="/hero-image.jpg"
+                  alt="NexWaste precision collection fleet"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-[70%_center] transition-transform duration-700 group-hover:scale-105"
+                />
               </div>
-            );
-          })}
+            </div>
+
+            {/* Overlapping Dark Metric Card */}
+            <div className="hidden sm:block absolute bottom-0 right-2 w-60 bg-forest p-6 text-white shadow-shell">
+              <p className="text-4xl font-extrabold tracking-tight text-eco-lime">
+                100%
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-white/85 font-medium">
+                Mass-balance verified across every collected and recycled stream.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right Editorial Copy */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <span className="nw-eyebrow">Why Choose NexWaste</span>
+            <h2 className="font-extrabold text-[36px] sm:text-[52px] leading-[1.04] tracking-[-0.045em] text-forest">
+              Waste management that works{' '}
+              <span className="text-eco-lime">for everyone.</span>
+            </h2>
+            <p className="text-[17px] leading-[1.75] text-ink-body font-medium">
+              Conventional waste collection relies on opaque flat fees and
+              unverified disposal. NexWaste engineers fairness and transparency
+              into every step.
+            </p>
+            <p className="text-sm leading-[1.8] text-ink-muted">
+              From locked unit-price snapshots when you book to calibrated on-site
+              weighing and certified Material Recovery Facility logs, households
+              and businesses see exactly where their resources go.
+            </p>
+
+            {/* 2x2 Mint Checkmark Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              {CHECK_POINTS.map((point) => (
+                <div key={point} className="flex items-center gap-3">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-eco-light text-forest-mid">
+                    <Check className="h-4 w-4 stroke-[2.5]" />
+                  </span>
+                  <span className="text-xs font-bold text-forest">{point}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-3">
+              <Link href="/about" className="nw-text-link">
+                <span>Discover our operating approach</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Deep Forest 4-Column Impact Stats Band (donor-self stats bar) */}
+      <section className="bg-forest text-white">
+        <div className="nw-container grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-white/15">
+          {IMPACT_STATS.map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="py-12 px-6 text-center"
+            >
+              <p className="font-extrabold text-4xl sm:text-5xl tracking-[-0.04em] text-eco-lime">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-xs sm:text-sm font-semibold text-white/80">
+                {stat.label}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Seamless 1px-Bordered Sectors Matrix with Full Dark-Forest Hover Flip (donor-self #industries) */}
+      <section className="bg-white py-24 lg:py-28">
+        <div className="nw-container space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-xl">
+              <span className="nw-eyebrow">Who We Serve</span>
+              <h2 className="font-extrabold text-[36px] sm:text-[50px] leading-[1.04] tracking-[-0.045em] text-forest">
+                Built for every{' '}
+                <span className="text-eco-lime">community sector.</span>
+              </h2>
+            </div>
+
+            <Link href="/services" className="nw-text-link self-start md:self-auto">
+              <span>Explore service plans</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line-card divide-y sm:divide-y-0 sm:divide-x divide-line-card">
+            {SECTORS.map((sector) => {
+              const Icon = sector.icon;
+              return (
+                <Link
+                  key={sector.title}
+                  href="/services"
+                  className="group bg-white p-8 flex flex-col justify-between min-h-[255px] transition-all duration-300 hover:bg-forest hover:-translate-y-1.5 hover:shadow-card-lift"
+                >
+                  <div className="space-y-4">
+                    <span className="inline-flex h-12 w-12 items-center justify-center bg-eco-light text-forest transition-colors duration-300 group-hover:bg-white/15 group-hover:text-eco-lime">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-extrabold text-[19px] tracking-[-0.02em] text-forest group-hover:text-white transition-colors">
+                      {sector.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-ink-muted group-hover:text-white/80 transition-colors">
+                      {sector.detail}
+                    </p>
+                  </div>
+
+                  <span className="pt-6 inline-flex items-center gap-1.5 text-xs font-extrabold text-forest-mid group-hover:text-eco-lime transition-colors">
+                    <span>Explore solutions</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,8 +11,8 @@ import {
   CheckCircle2,
   Compass,
   Factory,
-  Leaf,
   MapPin,
+  Quote,
   Shield,
   Truck,
   UserCheck,
@@ -42,9 +42,9 @@ const WORKSPACE_TABS = [
     route: '/dashboard',
     headline: 'Multi-Stream Pickup Wizard & Live Timeline',
     kpis: [
-      { label: 'Active Requests', value: '03', accent: 'text-ink' },
-      { label: 'Waste Diverted', value: '84.5 kg', accent: 'text-brand-mint' },
-      { label: 'Verified Paid', value: '$196.40', accent: 'text-ink' },
+      { label: 'Active Requests', value: '03', accent: 'text-white' },
+      { label: 'Waste Diverted', value: '84.5 kg', accent: 'text-eco-lime' },
+      { label: 'Verified Paid', value: '$196.40', accent: 'text-white' },
     ],
     highlights: [
       'Select multiple active categories in one guided 5-step pickup form',
@@ -60,9 +60,9 @@ const WORKSPACE_TABS = [
     route: '/operator/dashboard',
     headline: 'Assigned Route Scheduling, Weighing & Mass-Balance Sorting',
     kpis: [
-      { label: 'Assigned Queue', value: '08', accent: 'text-ink' },
-      { label: 'Today Scheduled', value: '04', accent: 'text-brand-mint' },
-      { label: 'Collected Mass', value: '412.0 kg', accent: 'text-ink' },
+      { label: 'Assigned Queue', value: '08', accent: 'text-white' },
+      { label: 'Today Scheduled', value: '04', accent: 'text-eco-lime' },
+      { label: 'Collected Mass', value: '412.0 kg', accent: 'text-white' },
     ],
     highlights: [
       'Confirm pickup dates & time slots strictly for your own assigned requests',
@@ -78,9 +78,9 @@ const WORKSPACE_TABS = [
     route: '/admin/dashboard',
     headline: 'Platform Dispatch, Catalog Pricing & MongoDB Aggregations',
     kpis: [
-      { label: 'Recovery Rate', value: '81.4%', accent: 'text-brand-mint' },
-      { label: 'Active Operators', value: '12', accent: 'text-ink' },
-      { label: 'Monthly Revenue', value: '$4,820', accent: 'text-ink' },
+      { label: 'Recovery Rate', value: '81.4%', accent: 'text-eco-lime' },
+      { label: 'Active Operators', value: '12', accent: 'text-white' },
+      { label: 'Monthly Revenue', value: '$4,820', accent: 'text-white' },
     ],
     highlights: [
       'Approve requests, assign or reassign active Operators, or reject with reason',
@@ -90,12 +90,37 @@ const WORKSPACE_TABS = [
   },
 ] as const;
 
+const TESTIMONIALS = [
+  {
+    initials: 'DR',
+    name: 'David Reynolds',
+    role: 'Facilities Director · Harborview Commercial Tower',
+    quote:
+      'Switching to NexWaste gave our building verifiable diversion metrics overnight. We only pay for calibrated kilograms collected, and our tenants love seeing real recycling proof.',
+  },
+  {
+    initials: 'AR',
+    name: 'Amina Rahman',
+    role: 'Homeowner · Greenwood Heights',
+    quote:
+      'Booking multi-category pickups for cardboard, glass, and old electronics takes less than two minutes. Knowing my per-kg price is locked when I submit makes billing completely stress-free.',
+  },
+  {
+    initials: 'LC',
+    name: 'Lucas Chen',
+    role: 'Sustainability Lead · Northside Roasters',
+    quote:
+      'The combination of scheduled operator dispatch, Stripe receipts, and mass-balance MRF reporting turned our weekly packaging waste into an audited sustainability asset.',
+  },
+] as const;
+
 export function CoverageAndPreviewSection({
   areas,
   centers,
 }: CoverageAndPreviewSectionProps) {
   const [activeZoneIdx, setActiveZoneIdx] = useState(0);
   const [activeTabIdx, setActiveTabIdx] = useState(0);
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
 
   const displayAreas: ServiceArea[] =
     areas.length > 0
@@ -123,22 +148,23 @@ export function CoverageAndPreviewSection({
 
   const selectedArea = displayAreas[activeZoneIdx] ?? displayAreas[0];
   const currentTab = WORKSPACE_TABS[activeTabIdx];
+  const activeTestimonial = TESTIMONIALS[testimonialIdx];
 
   return (
     <>
-      {/* ADDITIONAL SECTION 1: Interactive Coverage Map & Active Zones (Figma .coverage-section) */}
-      <section className="bg-canvas-band/60 border-t border-[#15253e] py-20 lg:py-24">
-        <div className="nw-container space-y-10">
+      {/* Interactive Service Coverage Map & Zones */}
+      <section className="bg-white py-24 lg:py-28">
+        <div className="nw-container space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="space-y-2.5">
-              <span className="nw-eyebrow">Active Coverage &amp; Recovery Hubs</span>
-              <h2 className="font-display font-medium text-[36px] sm:text-[46px] leading-[1.08] tracking-[-0.9px] text-ink">
-                Mapping Operations,{' '}
-                <em className="font-normal text-[#c8cfd8]">Zone by Zone.</em>
+            <div className="space-y-3 max-w-2xl">
+              <span className="nw-eyebrow">Coverage &amp; Recovery Hubs</span>
+              <h2 className="font-extrabold text-[36px] sm:text-[50px] leading-[1.04] tracking-[-0.045em] text-forest">
+                Mapping operations,{' '}
+                <span className="text-eco-lime">zone by zone.</span>
               </h2>
             </div>
 
-            <p className="max-w-md text-[12.5px] leading-[1.85] text-ink-muted">
+            <p className="max-w-md text-sm leading-relaxed text-ink-muted">
               Collection requests are validated dynamically against live
               Admin-managed service areas and routed to certified material
               recovery facilities.
@@ -146,15 +172,14 @@ export function CoverageAndPreviewSection({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-            {/* Interactive Dark Vector Map Card */}
+            {/* Dark Forest Vector Coverage Map */}
             <div
-              className="lg:col-span-7 relative min-h-[380px] rounded-[8px] border border-[#223756] p-6 overflow-hidden flex flex-col justify-between"
+              className="lg:col-span-7 relative min-h-[390px] rounded-xs border border-forest/20 p-6 overflow-hidden flex flex-col justify-between shadow-shell"
               style={{
                 background:
-                  'radial-gradient(at 15% 25%, #182b48, rgba(0,0,0,0) 55%), radial-gradient(at 90% 60%, #0c1e3a, #0b182c 80%)',
+                  'radial-gradient(at 18% 25%, #0b6337, transparent 55%), linear-gradient(135deg, #043d23 0%, #032615 100%)',
               }}
             >
-              {/* Subtle Topographic Grid SVG */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 800 450"
@@ -162,55 +187,47 @@ export function CoverageAndPreviewSection({
               >
                 <defs>
                   <pattern
-                    id="nw-map-grid"
-                    width="50"
-                    height="50"
+                    id="nw-forest-grid"
+                    width="48"
+                    height="48"
                     patternUnits="userSpaceOnUse"
                   >
                     <path
-                      d="M 50 0 L 0 0 0 50"
+                      d="M 48 0 L 0 0 0 48"
                       fill="none"
-                      stroke="#355982"
-                      strokeWidth="0.7"
+                      stroke="#65b741"
+                      strokeWidth="0.5"
                     />
                   </pattern>
                 </defs>
-                <rect width="800" height="450" fill="url(#nw-map-grid)" />
+                <rect width="800" height="450" fill="url(#nw-forest-grid)" />
                 <path
                   d="M40,340 Q220,240 410,275 T760,150"
                   fill="none"
-                  stroke="#39d754"
-                  strokeWidth="1.4"
+                  stroke="#65b741"
+                  strokeWidth="1.5"
                   strokeDasharray="6 6"
-                />
-                <path
-                  d="M120,90 Q320,190 520,160 T750,330"
-                  fill="none"
-                  stroke="#2a8bf2"
-                  strokeWidth="1.2"
-                  strokeDasharray="4 6"
                 />
               </svg>
 
-              {/* Map Top Telemetry Bar */}
-              <div className="relative z-10 flex items-start justify-between">
+              <div className="relative z-10 flex items-start justify-between text-white">
                 <div>
-                  <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[1.6px] text-brand-mintSoft">
-                    <span className="h-2 w-2 rounded-full bg-brand-green animate-ping" />
+                  <span className="inline-flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-eco-lime">
+                    <span className="h-2 w-2 rounded-full bg-eco-lime animate-ping" />
                     Metro Operations Grid
                   </span>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
+                  <p className="mt-1 font-mono text-xs text-white/75">
                     {displayAreas.length} Active Zones · {centers.length || 3} Certified MRF Hubs
                   </p>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 rounded border border-[#2c4d75] bg-[#07182f]/80 px-2.5 py-1 font-mono text-[10.5px] text-ink-muted">
-                  <Compass className="h-3.5 w-3.5 text-brand-green" />
+                <span className="inline-flex items-center gap-1.5 rounded-xs border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-xs text-white">
+                  <Compass className="h-3.5 w-3.5 text-eco-lime" />
                   N ↑
                 </span>
               </div>
 
-              {/* Interactive Glowing Zone Pins */}
+              {/* Clickable Zone Pins */}
               <div className="relative z-10 my-auto h-52 w-full">
                 {displayAreas.slice(0, 6).map((area, idx) => {
                   const pos = PIN_POSITIONS[idx % PIN_POSITIONS.length];
@@ -229,23 +246,21 @@ export function CoverageAndPreviewSection({
                         }`}
                       >
                         <span
-                          className={`absolute inline-flex h-full w-full rounded-full opacity-70 ${
-                            isActive
-                              ? 'bg-brand-green animate-ping'
-                              : 'bg-brand-blueBright/40'
+                          className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                            isActive ? 'bg-eco-lime animate-ping' : 'bg-white/40'
                           }`}
                         />
                         <span
-                          className={`relative inline-flex h-3 w-3 rounded-full border-2 border-[#051123] ${
-                            isActive ? 'bg-brand-green' : 'bg-brand-blueBright'
+                          className={`relative inline-flex h-3 w-3 rounded-full border-2 border-forest-darker ${
+                            isActive ? 'bg-eco-lime' : 'bg-white'
                           }`}
                         />
                       </span>
                       <span
-                        className={`mt-1.5 block whitespace-nowrap rounded px-2 py-0.5 text-[10.5px] font-medium border transition-colors ${
+                        className={`mt-1.5 block whitespace-nowrap rounded-xs px-2.5 py-0.5 text-[11px] font-bold border transition-colors ${
                           isActive
-                            ? 'bg-[#0a2344]/95 border-brand-green text-brand-mintSoft shadow-lg'
-                            : 'bg-[#07182f]/85 border-[#29486d] text-ink-body group-hover:border-brand-green/60'
+                            ? 'bg-eco-lime border-eco-lime text-forest-deep shadow-lg'
+                            : 'bg-forest-darker/90 border-white/25 text-white group-hover:border-eco-lime'
                         }`}
                       >
                         {area.name}
@@ -255,41 +270,40 @@ export function CoverageAndPreviewSection({
                 })}
               </div>
 
-              {/* Selected Zone Tooltip Footer */}
               {selectedArea && (
-                <div className="relative z-10 rounded-[6px] border border-[#325a88] bg-[#0a2344]/92 p-4 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="relative z-10 rounded-xs border border-white/20 bg-white/10 p-4 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
                   <div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-brand-green" />
-                      <span className="font-display text-xl text-ink">
+                      <MapPin className="h-4 w-4 text-eco-lime" />
+                      <span className="font-extrabold text-base">
                         {selectedArea.name}
                       </span>
-                      <span className="rounded bg-[#0d3526] border border-brand-green/40 px-2 py-0.5 text-[9.5px] uppercase tracking-[1.3px] text-brand-mintSoft">
+                      <span className="bg-eco-lime text-forest-deep px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em]">
                         {selectedArea.city}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-ink-muted">
+                    <p className="mt-1 text-xs text-white/80">
                       {selectedArea.description ||
                         'Active residential and commercial waste collection zone.'}
                     </p>
                   </div>
                   <Link
                     href="/services"
-                    className="shrink-0 text-xs font-medium text-brand-mintSoft hover:text-brand-green inline-flex items-center gap-1"
+                    className="shrink-0 text-xs font-extrabold text-eco-lime hover:underline inline-flex items-center gap-1"
                   >
-                    <span>Zone Schedule</span>
+                    <span>Zone Details</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Right Column: Connected Zones + Recycling Centers */}
+            {/* Right Zone Selector List */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1.6px] text-ink-muted">
+                <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-[0.14em] text-forest">
                   <span>Connected Service Zones</span>
-                  <span className="text-brand-mintSoft">
+                  <span className="text-forest-mid">
                     {String(displayAreas.length).padStart(2, '0')} ACTIVE
                   </span>
                 </div>
@@ -302,27 +316,41 @@ export function CoverageAndPreviewSection({
                         key={area._id}
                         type="button"
                         onClick={() => setActiveZoneIdx(idx)}
-                        className={`w-full text-left rounded-[6px] border p-3.5 flex items-center justify-between gap-3 transition-all cursor-pointer ${
+                        className={`w-full text-left rounded-xs border p-4 flex items-center justify-between gap-3 transition-all cursor-pointer ${
                           isActive
-                            ? 'border-[#357dc2] bg-[#0068c9]/15'
-                            : 'border-[#1b2c47] bg-canvas-cardSm hover:border-[#365985]'
+                            ? 'border-forest bg-forest text-white shadow-card-rest'
+                            : 'border-line bg-eco-mist/70 text-forest hover:border-forest-mid'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded border border-[#25446b] bg-[#0a1e39] text-brand-green">
+                          <span
+                            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center ${
+                              isActive
+                                ? 'bg-white/15 text-eco-lime'
+                                : 'bg-eco-light text-forest'
+                            }`}
+                          >
                             <Building2 className="h-4 w-4" />
                           </span>
                           <div className="min-w-0">
-                            <h4 className="font-display text-[20px] leading-tight text-ink truncate">
+                            <h4 className="font-extrabold text-sm truncate">
                               {area.name}
                             </h4>
-                            <p className="text-[11px] text-ink-muted truncate">
+                            <p
+                              className={`text-xs truncate ${
+                                isActive ? 'text-white/75' : 'text-ink-muted'
+                              }`}
+                            >
                               {area.city}
                             </p>
                           </div>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-brand-mintSoft shrink-0">
-                          <span className="h-2 w-2 rounded-full bg-brand-green" />
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold shrink-0 ${
+                            isActive ? 'text-eco-lime' : 'text-forest-mid'
+                          }`}
+                        >
+                          <span className="h-2 w-2 rounded-full bg-eco-lime" />
                           Active
                         </span>
                       </button>
@@ -331,23 +359,22 @@ export function CoverageAndPreviewSection({
                 </div>
               </div>
 
-              {/* Certified Recycling Centers Summary */}
               {centers.length > 0 && (
-                <div className="rounded-[6px] border border-[#1c3252] bg-[#061326] p-4 space-y-2.5">
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1.5px] text-[#9eb2ca]">
+                <div className="rounded-xs border border-line bg-eco-mist p-5 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-[0.14em] text-forest">
                     <span>Certified Sorting Facilities</span>
-                    <Factory className="h-3.5 w-3.5 text-brand-green" />
+                    <Factory className="h-4 w-4 text-forest-mid" />
                   </div>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {centers.slice(0, 3).map((center) => (
                       <div
                         key={center._id}
-                        className="flex items-center justify-between gap-2 text-xs text-ink-muted"
+                        className="flex items-center justify-between gap-2 text-xs"
                       >
-                        <span className="truncate text-ink-body font-medium">
+                        <span className="truncate font-bold text-forest">
                           {center.name}
                         </span>
-                        <span className="text-[10px] text-brand-green shrink-0">
+                        <span className="bg-eco-light text-forest px-2 py-0.5 text-[10px] font-extrabold shrink-0">
                           MRF Verified
                         </span>
                       </div>
@@ -360,219 +387,244 @@ export function CoverageAndPreviewSection({
         </div>
       </section>
 
-      {/* ADDITIONAL SECTION 2: Interactive 3-Role Workspace Preview (Figma .app-section / .product-shell) */}
-      <section className="nw-container py-20 lg:py-24 space-y-9">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="nw-eyebrow">The Platform, In Practice</span>
-            <h2 className="font-display font-medium text-[36px] sm:text-[46px] leading-[1.08] tracking-[-0.9px] text-ink">
-              One Ecosystem.{' '}
-              <em className="font-normal text-brand-mint">
-                Three Dedicated Workspaces.
-              </em>
-            </h2>
-          </div>
-
-          <p className="max-w-md text-[12.5px] leading-[1.85] text-ink-muted">
-            Switch across Customer, Operator, and Admin views below to preview
-            how role-isolated dashboards coordinate every pickup end-to-end.
-          </p>
-        </div>
-
-        {/* Role Tabs */}
-        <div className="flex overflow-x-auto border-b border-[#1c3251] gap-2">
-          {WORKSPACE_TABS.map((tab, idx) => {
-            const active = idx === activeTabIdx;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTabIdx(idx)}
-                className={`px-5 py-3 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
-                  active
-                    ? 'border-brand-green text-brand-mintSoft bg-[#0a203d]/45'
-                    : 'border-transparent text-ink-muted hover:text-ink'
-                }`}
-              >
-                <span className="font-mono mr-2 text-[11px] opacity-75">
-                  {tab.code}
-                </span>
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Browser Mockup Shell (Figma .product-shell) */}
-        <div className="rounded-[8px] border border-[#314662] bg-canvas-shell overflow-hidden shadow-shell">
-          {/* Top Chrome */}
-          <div className="h-9 bg-canvas-topbar border-b border-[#1e3350] px-4 flex items-center justify-between text-[11px]">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#e5534b]/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#e5c94b]/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#35cc53]/80" />
-            </div>
-            <span className="font-mono text-[11px] text-ink-muted">
-              workspace.nexwaste.com{currentTab.route}
-            </span>
-            <span className="text-[9.5px] font-semibold uppercase tracking-[1.5px] text-brand-green">
-              Interactive Preview
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Workspace Sidebar */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col justify-between bg-[#071428] border-r border-[#1a2f4b] p-5">
-              <div className="space-y-4">
-                <p className="text-[9.5px] font-semibold uppercase tracking-[1.6px] text-[#7590b2]">
-                  Workspace 1.0
-                </p>
-                <div className="space-y-1.5">
-                  {WORKSPACE_TABS.map((tab, idx) => {
-                    const active = idx === activeTabIdx;
-                    const Icon =
-                      idx === 0 ? UserCheck : idx === 1 ? Truck : BarChart3;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setActiveTabIdx(idx)}
-                        className={`w-full flex items-center gap-2.5 rounded-md px-3 py-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#112647] text-brand-mintSoft border border-[#284d7a]'
-                            : 'text-ink-muted hover:text-ink hover:bg-[#0c1d37]'
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 text-brand-green" />
-                        <span>{tab.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="rounded-md border border-[#1d3554] bg-[#061224] p-3 text-[11px] space-y-1">
-                <div className="flex items-center gap-1.5 text-brand-mintSoft font-medium">
-                  <Shield className="h-3.5 w-3.5 text-brand-green" />
-                  <span>RBAC: {currentTab.role}</span>
-                </div>
-                <p className="text-[10.5px] text-ink-muted">
-                  Protected by verifyJWT + requireRole
-                </p>
-              </div>
+      {/* Interactive 3-Role Workspace Preview */}
+      <section className="bg-eco-mist border-t border-line py-24 lg:py-28">
+        <div className="nw-container space-y-9">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <span className="nw-eyebrow">The Platform, In Practice</span>
+              <h2 className="font-extrabold text-[36px] sm:text-[50px] leading-[1.04] tracking-[-0.045em] text-forest">
+                One ecosystem.{' '}
+                <span className="text-eco-lime">Three role workspaces.</span>
+              </h2>
             </div>
 
-            {/* Main Interactive Preview Canvas */}
-            <motion.div
-              key={currentTab.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="lg:col-span-9 p-6 sm:p-8 space-y-6"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[1.6px] text-brand-green">
-                    {currentTab.role} WORKSPACE
-                  </span>
-                  <h3 className="mt-1 font-display text-[28px] leading-tight text-ink">
-                    {currentTab.headline}
-                  </h3>
-                </div>
-                <Link
-                  href="/login"
-                  className="nw-btn-green !min-h-[40px] !px-4 !py-2 !text-xs self-start"
-                >
-                  <span>Try Live Demo</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-
-              {/* 3 KPI Preview Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {currentTab.kpis.map((kpi) => (
-                  <div
-                    key={kpi.label}
-                    className="rounded-[6px] border border-[#1f3351] bg-[#08172e] p-4"
-                  >
-                    <p className="text-[10px] uppercase tracking-[1.5px] text-ink-muted">
-                      {kpi.label}
-                    </p>
-                    <p className={`mt-1.5 font-display text-3xl ${kpi.accent}`}>
-                      {kpi.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Capabilities List */}
-              <div className="rounded-[6px] border border-[#1c304d] bg-[#061328] p-5 space-y-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[1.5px] text-[#9ab0cb]">
-                  Key Capabilities in This Workspace
-                </p>
-                <ul className="space-y-2.5">
-                  {currentTab.highlights.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="flex items-start gap-2.5 text-xs text-ink-body"
-                    >
-                      <CheckCircle2 className="h-4 w-4 text-brand-green shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* Bottom Pager */}
-        <div className="flex items-center justify-between text-xs text-ink-muted">
-          <span>Designed for operational clarity. Engineered for accountability.</span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Previous workspace"
-              onClick={() =>
-                setActiveTabIdx(
-                  (prev) =>
-                    (prev - 1 + WORKSPACE_TABS.length) % WORKSPACE_TABS.length
-                )
-              }
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#274368] bg-canvas-card hover:border-brand-green text-ink cursor-pointer"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-            </button>
-            <span className="font-mono text-[11px] px-2">
-              {currentTab.code} / 03
-            </span>
-            <button
-              type="button"
-              aria-label="Next workspace"
-              onClick={() =>
-                setActiveTabIdx((prev) => (prev + 1) % WORKSPACE_TABS.length)
-              }
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#274368] bg-canvas-card hover:border-brand-green text-ink cursor-pointer"
-            >
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-
-        {/* Figma Closing Statement (.closing-line) */}
-        <div className="pt-8 border-t border-[#162b47] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Leaf className="h-5 w-5 text-brand-green shrink-0" />
-            <p className="font-display text-[24px] text-ink">
-              Better systems. Cleaner streets.{' '}
-              <em className="font-normal text-brand-mint">
-                Stronger communities.
-              </em>
+            <p className="max-w-md text-sm leading-relaxed text-ink-muted">
+              Switch across Customer, Operator, and Admin views to preview how
+              role-isolated dashboards coordinate every pickup end-to-end.
             </p>
           </div>
-          <span className="text-[9.5px] font-semibold uppercase tracking-[1.6px] text-[#6d87a8]">
-            This Is NexWaste.
-          </span>
+
+          <div className="flex overflow-x-auto border-b border-line gap-2">
+            {WORKSPACE_TABS.map((tab, idx) => {
+              const active = idx === activeTabIdx;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTabIdx(idx)}
+                  className={`px-5 py-3 text-xs font-extrabold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                    active
+                      ? 'border-forest text-forest bg-white'
+                      : 'border-transparent text-ink-muted hover:text-forest'
+                  }`}
+                >
+                  <span className="font-mono mr-2 text-[11px] text-forest-mid">
+                    {tab.code}
+                  </span>
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="rounded-sm border border-forest/20 bg-canvas-shell text-white overflow-hidden shadow-shell">
+            <div className="h-10 bg-canvas-topbar border-b border-white/10 px-4 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#e5534b]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#e5c94b]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#65b741]" />
+              </div>
+              <span className="font-mono text-[11px] text-white/70">
+                workspace.nexwaste.com{currentTab.route}
+              </span>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-eco-lime">
+                Interactive Preview
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              <div className="hidden lg:flex lg:col-span-3 flex-col justify-between bg-[#042419] border-r border-white/10 p-5">
+                <div className="space-y-4">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/55">
+                    Workspace 1.0
+                  </p>
+                  <div className="space-y-1.5">
+                    {WORKSPACE_TABS.map((tab, idx) => {
+                      const active = idx === activeTabIdx;
+                      const Icon =
+                        idx === 0 ? UserCheck : idx === 1 ? Truck : BarChart3;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTabIdx(idx)}
+                          className={`w-full flex items-center gap-2.5 rounded-xs px-3 py-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-eco-lime text-forest-deep'
+                              : 'text-white/75 hover:text-white hover:bg-white/10'
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                          <span>{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-xs border border-white/15 bg-white/5 p-3 text-xs space-y-1">
+                  <div className="flex items-center gap-1.5 text-eco-lime font-extrabold">
+                    <Shield className="h-3.5 w-3.5" />
+                    <span>RBAC: {currentTab.role}</span>
+                  </div>
+                  <p className="text-[11px] text-white/65">
+                    Protected by verifyJWT + requireRole
+                  </p>
+                </div>
+              </div>
+
+              <motion.div
+                key={currentTab.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24 }}
+                className="lg:col-span-9 p-6 sm:p-9 space-y-6"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-eco-lime">
+                      {currentTab.role} WORKSPACE
+                    </span>
+                    <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-white">
+                      {currentTab.headline}
+                    </h3>
+                  </div>
+                  <Link
+                    href="/login"
+                    className="nw-btn-green !min-h-[42px] !px-5 !py-2 !text-xs self-start"
+                  >
+                    <span>Try Live Demo</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {currentTab.kpis.map((kpi) => (
+                    <div
+                      key={kpi.label}
+                      className="rounded-xs border border-white/15 bg-white/5 p-4"
+                    >
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/65">
+                        {kpi.label}
+                      </p>
+                      <p className={`mt-1.5 text-3xl font-extrabold ${kpi.accent}`}>
+                        {kpi.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xs border border-white/10 bg-white/5 p-5 space-y-3">
+                  <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-eco-light">
+                    Key Capabilities in This Workspace
+                  </p>
+                  <ul className="space-y-2.5">
+                    {currentTab.highlights.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-xs text-white/85"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-eco-lime shrink-0 mt-0.5" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Eco-Light Working Customer Testimonials Carousel (donor-self bg-eco-light) */}
+      <section className="bg-eco-light py-24 lg:py-28">
+        <div className="nw-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5 space-y-6">
+            <span className="nw-eyebrow">Community Stories</span>
+            <h2 className="font-extrabold text-[36px] sm:text-[50px] leading-[1.04] tracking-[-0.045em] text-forest">
+              Trusted to keep communities{' '}
+              <span className="text-forest-mid">clean &amp; moving.</span>
+            </h2>
+            <p className="text-sm leading-relaxed text-forest/80">
+              Households, commercial towers, and local businesses rely on
+              NexWaste for punctual pickups and verifiable recycling outcomes.
+            </p>
+
+            <div className="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() =>
+                  setTestimonialIdx(
+                    (prev) =>
+                      (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                  )
+                }
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-forest/25 text-forest hover:bg-forest hover:text-white transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() =>
+                  setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
+                }
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-forest text-white hover:bg-forest-deep transition-colors cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <span className="ml-2 font-mono text-xs font-extrabold text-forest">
+                0{testimonialIdx + 1} / 0{TESTIMONIALS.length}
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="bg-white p-8 sm:p-12 shadow-shell border border-forest/10 min-h-[290px] flex flex-col justify-between">
+              <Quote className="h-10 w-10 text-eco-lime mb-4" />
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTestimonial.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                  className="space-y-6"
+                >
+                  <blockquote className="font-semibold text-xl sm:text-2xl leading-[1.5] tracking-[-0.02em] text-forest">
+                    “{activeTestimonial.quote}”
+                  </blockquote>
+
+                  <div className="flex items-center gap-3.5 pt-4 border-t border-line-card">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-eco-light font-extrabold text-sm text-forest">
+                      {activeTestimonial.initials}
+                    </span>
+                    <div>
+                      <p className="font-extrabold text-sm text-forest">
+                        {activeTestimonial.name}
+                      </p>
+                      <p className="text-xs text-ink-muted">
+                        {activeTestimonial.role}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </section>
     </>

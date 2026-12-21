@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { CoverageAndPreviewSection } from '@/components/home/coverage-and-preview-section';
+import { CtaSection } from '@/components/home/cta-section';
 import { DynamicCategoriesSection } from '@/components/home/dynamic-categories-section';
 import { HeroSection } from '@/components/home/hero-section';
 import { HowItWorksSection } from '@/components/home/how-it-works-section';
@@ -41,23 +42,26 @@ export default function HomePage() {
 
   return (
     <PublicShell>
-      {/* Section 1: Hero + Overlapping Floating Glass Search */}
+      {/* 1. 3-Slide Ken Burns Hero + Lime Trust Strip + Stream Lookup */}
       <HeroSection categories={categories} areas={areas} />
 
-      {/* Section 2: Dynamic Active Waste Categories from MongoDB */}
+      {/* 2. Dynamic Active Waste Categories from MongoDB (Eco-Mist Surface) */}
       <DynamicCategoriesSection categories={categories} isLoading={isLoading} />
 
-      {/* Section 4: How It Works (5-Step Connected Pipeline) */}
-      <HowItWorksSection />
-
-      {/* Section 3: Why Choose Us + Reliability Band + Governance Cards */}
+      {/* 3. Why Choose NexWaste Split + Forest Impact Counter Bar + Hover-Flip Sectors */}
       <WhyChooseSection />
 
-      {/* Section 5: Recycling Awareness */}
+      {/* 4. How It Works + Animated Moving Truck Journey Track */}
+      <HowItWorksSection />
+
+      {/* 5. Recycling Awareness (Uncropped 16:9 Showcase + Recovery Metrics) */}
       <RecyclingAwarenessSection />
 
-      {/* Section 6: Two Additional Sections (Interactive Coverage Map + 3-Role Workspace Preview) */}
+      {/* 6. Interactive Coverage Map + 3-Role Workspace Preview + Working Testimonials */}
       <CoverageAndPreviewSection areas={areas} centers={centers} />
+
+      {/* 7. Flagship Call-To-Action & Instant Pickup Estimator */}
+      <CtaSection categories={categories} areas={areas} />
     </PublicShell>
   );
 }
