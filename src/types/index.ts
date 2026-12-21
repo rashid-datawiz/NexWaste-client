@@ -281,3 +281,36 @@ export interface CheckoutSessionResult {
   sessionId: string;
   url: string;
 }
+
+// --- Operator Module Types ---
+
+export interface OperatorDashboardData {
+  summary: {
+    totalAssignedRequests: number;
+    newAssignedRequests: number;
+    scheduledPickups: number;
+    collectedRequests: number;
+    completedRequests: number;
+    totalCollectedWeightKg: number;
+  };
+  charts: {
+    collectionStats: Array<{
+      month: string;
+      requests: number;
+      collectedWeightKg: number;
+    }>;
+    wasteCategoryDistribution: Array<{
+      categoryId: string;
+      categoryName: string;
+      totalActualWeightKg: number;
+      totalRecyclableWeightKg: number;
+      totalNonRecyclableWeightKg: number;
+      itemCount: number;
+    }>;
+    statusDistribution: Array<{
+      status: RequestStatus;
+      count: number;
+    }>;
+  };
+  recentRequests: CollectionRequest[];
+}

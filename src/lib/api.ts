@@ -13,6 +13,7 @@ import type {
   CustomerDashboardData,
   CustomerRequestDetails,
   NotificationItem,
+  OperatorDashboardData,
   OperatorDetails,
   OperatorWithStats,
   PaymentRecord,
@@ -339,4 +340,56 @@ export const paymentApi = {
     api.post<CheckoutSessionResult>('/api/payments/create-checkout-session', {
       requestId,
     }),
+};
+
+export const operatorApi = {
+  getDashboard: () =>
+    api.get<OperatorDashboardData>('/api/operator/dashboard'),
+  listRequests: (
+    filter: {
+      search?: string;
+      status?: RequestStatus | '';
+      sortBy?: 'createdAt' | 'preferredDate' | 'scheduledDate' | 'status';
+      sortOrder?: 'asc' | 'desc';
+      page?: number;
+      limit?: number;
+    } = {}
+  ) =>
+    api.get<CollectionRequest[]>(
+      `/api/operator/requests${toQueryString(filter)}`
+    ),
+  getRequest: (id: string) =>
+    api.get<CollectionRequest>(`/api/operator/requests/${id}`),
+  schedulePickup: (
+    id: string,
+    payload: { scheduledDate: string; scheduledTimeSlot: string }
+  ) =>
+    api.patch<CollectionRequest>(`/api/operator/requests/${id}/schedule`, payload),
+  recordCollection: (
+    id: string,
+    payload: {
+      items: Array<{ itemId: string; actualWeightKg: number }>;
+      collectionProofImage?: string | null;
+      collectionNotes?: string;
+    }
+  ) =>
+    api.patch<CollectionRequest>(`/api/operator/requests/${id}/collect`, payload),
+  recordRecycling: (
+    id: string,
+    payload: {
+      items: Array<{
+        itemId: string;
+        recyclableWeightKg: number;
+        nonRecyclableWeightKg: number;
+        recyclingCenterId?: string | null;
+        processingNotes?: string;
+      }>;
+    }
+  ) =>
+    api.patch<CollectionRequest>(
+      `/api/operator/requests/${id}/recycling`,
+      payload
+    ),
+  completeRequest: (id: string) =>
+    api.patch<CollectionRequest>(`/api/operator/requests/${id}/complete`),
 };
