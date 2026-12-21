@@ -6,16 +6,41 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
-  Bot,
   Lock,
   RotateCcw,
   Send,
-  Sparkles,
   User,
   X,
 } from 'lucide-react';
 import { aiApi, ApiClientError } from '@/lib/api';
 import { useAuth } from '@/providers/auth-provider';
+
+/**
+ * Custom geometric AI chat vector icon: speech bubble + refined 4-point star spark.
+ */
+function AiChatIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M5.5 4.25H18.5C19.7426 4.25 20.75 5.25736 20.75 6.5V14.75C20.75 15.9926 19.7426 17 18.5 17H11.4L7.1 20.35C6.59 20.747 5.85 20.383 5.85 19.736V17H5.5C4.25736 17 3.25 15.9926 3.25 14.75V6.5C3.25 5.25736 4.25736 4.25 5.5 4.25Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 6.85L12.88 9.24L15.27 10.12L12.88 11L12 13.39L11.12 11L8.73 10.12L11.12 9.24L12 6.85Z"
+        fill="currentColor"
+      />
+      <circle cx="16.45" cy="7.55" r="0.9" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
 
 interface ChatTurn {
   id: string;
@@ -161,8 +186,8 @@ export function AiChatWidget() {
             {/* Deep Forest Header */}
             <div className="flex items-center justify-between px-4 py-3.5 bg-forest text-white">
               <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs bg-white/10 text-eco-lime">
-                  <Sparkles className="h-4 w-4" />
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs border border-eco-lime/35 bg-white/10 text-eco-lime">
+                  <AiChatIcon className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="text-sm font-extrabold leading-none text-white truncate">
@@ -258,7 +283,7 @@ export function AiChatWidget() {
                           {isUser ? (
                             <User className="h-3.5 w-3.5" />
                           ) : (
-                            <Bot className="h-3.5 w-3.5" />
+                            <AiChatIcon className="h-3.5 w-3.5" />
                           )}
                         </span>
 
@@ -298,7 +323,7 @@ export function AiChatWidget() {
                   {isSending && (
                     <div className="flex items-start gap-2.5">
                       <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-eco-light text-forest">
-                        <Bot className="h-3.5 w-3.5 animate-pulse" />
+                        <AiChatIcon className="h-3.5 w-3.5 animate-pulse" />
                       </span>
                       <div className="rounded-sm border border-line bg-eco-mist px-4 py-3 flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-forest-mid animate-bounce" />
@@ -358,7 +383,12 @@ export function AiChatWidget() {
         aria-label="Toggle NexWaste AI Recycling Assistant"
         className="group inline-flex items-center gap-2.5 rounded-full border border-eco-lime/60 bg-forest px-5 py-3 text-xs font-extrabold text-white shadow-shell transition-transform duration-200 hover:-translate-y-0.5 hover:bg-forest-deep cursor-pointer"
       >
-        <Sparkles className="h-4 w-4 text-eco-lime transition-transform duration-300 group-hover:rotate-12" />
+        <span className="relative inline-flex h-5 w-5 items-center justify-center text-eco-lime transition-transform duration-300 group-hover:scale-110">
+          <AiChatIcon className="h-5 w-5" />
+          {!isOpen && (
+            <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-eco-lime ring-2 ring-forest" />
+          )}
+        </span>
         <span>{isOpen ? 'Close Assistant' : 'Ask Recycling AI'}</span>
       </button>
     </div>
