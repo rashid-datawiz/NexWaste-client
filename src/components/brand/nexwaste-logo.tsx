@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 interface NexWasteLogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
+  variant?: 'light' | 'dark';
   showTagline?: boolean;
   href?: string;
 }
@@ -13,41 +14,46 @@ const SIZE_MAP = {
   sm: {
     box: 'h-9 w-9',
     img: 36,
-    title: 'text-[21px]',
-    sub: 'text-[6.5px]',
+    title: 'text-[19px]',
+    sub: 'text-[8.5px]',
   },
   md: {
     box: 'h-11 w-11',
     img: 44,
-    title: 'text-[25px]',
-    sub: 'text-[7px]',
+    title: 'text-[22px]',
+    sub: 'text-[9px]',
   },
   lg: {
-    box: 'h-12 w-12',
-    img: 48,
-    title: 'text-[28px]',
-    sub: 'text-[7.5px]',
+    box: 'h-14 w-14',
+    img: 54,
+    title: 'text-[26px]',
+    sub: 'text-[9.5px]',
   },
 } as const;
 
 export function NexWasteLogo({
   className,
   size = 'md',
+  variant = 'light',
   showTagline = true,
   href = '/',
 }: NexWasteLogoProps) {
   const s = SIZE_MAP[size];
+  const isDarkSurface = variant === 'dark';
 
   const content = (
     <span className={cn('inline-flex items-center gap-3 group select-none', className)}>
       <span
         className={cn(
-          'relative inline-flex shrink-0 items-center justify-center rounded-full border border-[#1d3f6e] bg-[#071a36] p-1.5 transition-colors duration-300 group-hover:border-brand-green/60',
+          'relative inline-flex shrink-0 items-center justify-center rounded-full p-1.5 transition-transform duration-300 group-hover:scale-105',
+          isDarkSurface
+            ? 'border border-white/20 bg-white/10 backdrop-blur-sm'
+            : 'border border-[#d3e5d8] bg-eco-mist shadow-sm',
           s.box
         )}
       >
         <Image
-          src="/logo-mark-dark.png"
+          src={isDarkSurface ? '/logo-mark-dark.png' : '/logo-mark-light.png'}
           alt="NexWaste emblem"
           width={s.img}
           height={s.img}
@@ -58,16 +64,21 @@ export function NexWasteLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display font-semibold tracking-[-0.02em] text-ink',
+            'font-extrabold tracking-[-0.04em]',
+            isDarkSurface ? 'text-white' : 'text-forest',
             s.title
           )}
         >
-          Nex<span className="text-brand-green">Waste</span>
+          Nex
+          <span className={isDarkSurface ? 'text-eco-lime' : 'text-forest-mid'}>
+            Waste
+          </span>
         </span>
         {showTagline && (
           <span
             className={cn(
-              'mt-1 font-sans font-medium uppercase tracking-[1.75px] text-ink-muted',
+              'mt-1 font-bold uppercase tracking-[0.16em]',
+              isDarkSurface ? 'text-white/70' : 'text-ink-muted',
               s.sub
             )}
           >

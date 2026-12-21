@@ -69,7 +69,7 @@ export function Footer() {
         }
       })
       .catch(() => {
-        // Keep graceful fallback link if API is offline
+        // Graceful fallback link if API is offline
       });
     return () => {
       active = false;
@@ -84,252 +84,162 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-canvas-footer border-t border-line-footer pt-12 text-ink">
+    <footer className="bg-forest-deep text-white pt-16">
       <div className="nw-container">
-        {/* Top Brand + Tagline + Socials Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#162b49]">
-          <div className="max-w-md space-y-3">
-            <NexWasteLogo size="md" />
-            <p className="text-[12.5px] leading-relaxed text-ink-muted">
-              An engineered smart waste collection and material recovery platform
-              connecting households, commercial facilities, verified field
-              operators, and certified recycling hubs.
+        {/* Top 4-Column Architectural Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <NexWasteLogo size="lg" variant="dark" />
+            <p className="text-sm leading-relaxed text-white/75 max-w-sm">
+              Responsible collection, calibrated per-kilogram billing, and
+              verifiable closed-loop material recovery for households and
+              commercial facilities.
             </p>
-          </div>
-
-          <div className="flex flex-col md:items-end gap-3">
-            <p className="font-display text-[20px] italic text-[#b9c6d6]">
-              Building Sustainable Communities.
-            </p>
-            <div className="flex items-center gap-2.5">
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow NexWaste on X"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#334865] text-[#98a3b0] hover:border-brand-green hover:text-brand-green transition-colors"
-              >
-                <XBrandIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow NexWaste on LinkedIn"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#334865] text-[#98a3b0] hover:border-brand-green hover:text-brand-green transition-colors"
-              >
-                <LinkedInIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow NexWaste on Facebook"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#334865] text-[#98a3b0] hover:border-brand-green hover:text-brand-green transition-colors"
-              >
-                <FacebookIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow NexWaste on Instagram"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#334865] text-[#98a3b0] hover:border-brand-green hover:text-brand-green transition-colors"
-              >
-                <InstagramIcon className="h-3.5 w-3.5" />
-              </a>
+            <div className="flex items-center gap-2.5 pt-1">
+              {[
+                { label: 'X', href: 'https://x.com', Icon: XBrandIcon },
+                { label: 'LinkedIn', href: 'https://linkedin.com', Icon: LinkedInIcon },
+                { label: 'Facebook', href: 'https://facebook.com', Icon: FacebookIcon },
+                { label: 'Instagram', href: 'https://instagram.com', Icon: InstagramIcon },
+              ].map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow NexWaste on ${label}`}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 hover:border-eco-lime hover:bg-eco-lime hover:text-forest-deep transition-all"
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </a>
+              ))}
             </div>
           </div>
-        </div>
 
-        {/* 4-Column Navigation & Contact Matrix */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-10">
-          {/* Col 1: Quick Navigation */}
-          <div>
-            <h4 className="text-[10.5px] font-semibold uppercase tracking-[1.65px] text-[#c0c8d2] mb-4">
-              Quick Navigation
+          {/* Quick Links */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.14em] text-eco-lime mb-5">
+              Quick Links
             </h4>
-            <ul className="space-y-2.5 text-[12.5px] text-[#8895a5]">
+            <ul className="space-y-3 text-sm text-white/75">
               <li>
-                <Link href="/" className="hover:text-brand-mintSoft transition-colors">
+                <Link href="/" className="hover:text-eco-lime transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-brand-mintSoft transition-colors">
+                <Link href="/about" className="hover:text-eco-lime transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-brand-mintSoft transition-colors">
+                <Link href="/services" className="hover:text-eco-lime transition-colors">
                   Our Services
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/waste-categories"
-                  className="hover:text-brand-mintSoft transition-colors"
-                >
+                <Link href="/waste-categories" className="hover:text-eco-lime transition-colors">
                   Waste Categories
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/dashboard/request-pickup"
-                  className="hover:text-brand-mintSoft transition-colors"
-                >
-                  Request Waste Pickup
+                <Link href="/dashboard/request-pickup" className="hover:text-eco-lime transition-colors">
+                  Request Pickup
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 2: Dynamic Waste Category Links from MongoDB */}
-          <div>
-            <h4 className="text-[10.5px] font-semibold uppercase tracking-[1.65px] text-[#c0c8d2] mb-4">
+          {/* Dynamic MongoDB Waste Categories */}
+          <div className="lg:col-span-3">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.14em] text-eco-lime mb-5">
               Waste Categories
             </h4>
-            <ul className="space-y-2.5 text-[12.5px] text-[#8895a5]">
+            <ul className="space-y-3 text-sm text-white/75">
               {categories.length > 0 ? (
-                categories.map((category) => (
-                  <li key={category._id}>
+                categories.map((cat) => (
+                  <li key={cat._id}>
                     <Link
-                      href={`/waste-categories?category=${encodeURIComponent(category.slug)}`}
-                      className="inline-flex items-center justify-between gap-2 hover:text-brand-mintSoft transition-colors"
+                      href={`/waste-categories?category=${encodeURIComponent(cat.slug)}`}
+                      className="inline-flex items-center justify-between w-full max-w-[220px] hover:text-eco-lime transition-colors"
                     >
-                      <span>{category.name}</span>
-                      <span className="text-[10.5px] font-mono text-[#5c7899]">
-                        ${category.pricePerKg.toFixed(2)}/kg
+                      <span>{cat.name}</span>
+                      <span className="font-mono text-xs text-eco-light/80">
+                        ${cat.pricePerKg.toFixed(2)}/kg
                       </span>
                     </Link>
                   </li>
                 ))
               ) : (
                 <li>
-                  <Link
-                    href="/waste-categories"
-                    className="hover:text-brand-mintSoft transition-colors"
-                  >
-                    Explore All Active Streams →
+                  <Link href="/waste-categories" className="hover:text-eco-lime transition-colors">
+                    Explore Active Streams →
                   </Link>
                 </li>
               )}
             </ul>
           </div>
 
-          {/* Col 3: Platform Access & Governance */}
-          <div>
-            <h4 className="text-[10.5px] font-semibold uppercase tracking-[1.65px] text-[#c0c8d2] mb-4">
-              Platform &amp; Legal
-            </h4>
-            <ul className="space-y-2.5 text-[12.5px] text-[#8895a5]">
-              <li>
-                <Link href="/login" className="hover:text-brand-mintSoft transition-colors">
-                  Sign In to Workspace
-                </Link>
-              </li>
-              <li>
-                <Link href="/register" className="hover:text-brand-mintSoft transition-colors">
-                  Customer Registration
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="hover:text-brand-mintSoft transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-brand-mintSoft transition-colors">
-                  Terms and Conditions
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Contact Information */}
-          <div>
-            <h4 className="text-[10.5px] font-semibold uppercase tracking-[1.65px] text-[#c0c8d2] mb-4">
+          {/* Contact & Newsletter */}
+          <div className="lg:col-span-3 space-y-5">
+            <h4 className="text-xs font-extrabold uppercase tracking-[0.14em] text-eco-lime">
               Contact Operations
             </h4>
-            <ul className="space-y-3 text-[12.5px] text-[#8895a5]">
+            <ul className="space-y-3 text-sm text-white/75">
               <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-brand-green shrink-0 mt-0.5" />
+                <MapPin className="h-4 w-4 text-eco-lime shrink-0 mt-1" />
                 <span>420 Eco Parkway, Downtown Core, Metro City</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-brand-green shrink-0" />
-                <a
-                  href="mailto:operations@nexwaste.com"
-                  className="hover:text-brand-mintSoft transition-colors"
-                >
+                <Mail className="h-4 w-4 text-eco-lime shrink-0" />
+                <a href="mailto:operations@nexwaste.com" className="hover:text-eco-lime transition-colors">
                   operations@nexwaste.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-brand-green shrink-0" />
-                <a
-                  href="tel:+15550102026"
-                  className="hover:text-brand-mintSoft transition-colors"
-                >
+                <Phone className="h-4 w-4 text-eco-lime shrink-0" />
+                <a href="tel:+15550102026" className="hover:text-eco-lime transition-colors">
                   +1 (555) 010-2026
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
 
-        {/* Newsletter Band (Figma .newsletter-row signature element) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#1c2f4c] py-6">
-          <div className="flex items-center gap-3.5">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#244369] bg-[#081528] text-brand-green shrink-0">
-              <Mail className="h-4 w-4" />
-            </span>
-            <div>
-              <p className="font-display text-[21px] leading-tight text-ink">
-                A little progress in your inbox.
-              </p>
-              <p className="text-[11px] text-ink-muted">
-                Monthly diversion metrics, service area expansions, and zero-waste guides.
-              </p>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleSubscribe}
-            className="flex w-full sm:w-[320px] items-center rounded-[4px] border border-[#344a68] bg-[#081528] px-3 py-1.5 focus-within:border-brand-green transition-colors"
-          >
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
-              className="w-full bg-transparent text-xs text-ink placeholder:text-[#6f7e90] focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Subscribe"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded bg-brand-greenDark text-white hover:bg-brand-greenPrimary transition-colors cursor-pointer"
+            <form
+              onSubmit={handleSubscribe}
+              className="flex items-center rounded-sm border border-white/20 bg-white/5 p-1.5 focus-within:border-eco-lime transition-colors"
             >
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </form>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Sustainability updates..."
+                className="w-full bg-transparent px-2 text-xs text-white placeholder:text-white/50 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-eco-lime text-forest-deep hover:bg-eco-limeHover transition-colors cursor-pointer"
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </form>
+          </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-[11px] text-[#5e7ea6]">
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 text-xs text-white/60">
           <p>© {new Date().getFullYear()} NexWaste Platform. All rights reserved.</p>
-
-          <div className="flex flex-wrap items-center gap-5">
-            <span className="inline-flex items-center gap-1.5 uppercase tracking-[1.4px] text-[10px] text-[#88a2c0]">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-green animate-pulse" />
-              Engineered for Circular Cities
-            </span>
-            <Link href="/privacy" className="hover:text-ink transition-colors">
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/privacy" className="hover:text-eco-lime transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-ink transition-colors">
+            <Link href="/terms" className="hover:text-eco-lime transition-colors">
               Terms &amp; Conditions
+            </Link>
+            <Link href="/login" className="hover:text-eco-lime transition-colors">
+              Workspace Login
             </Link>
           </div>
         </div>
