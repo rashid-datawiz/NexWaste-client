@@ -7,7 +7,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Bell,
   ChevronDown,
   LayoutDashboard,
   LogOut,
@@ -17,7 +16,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { NexWasteLogo } from '@/components/brand/nexwaste-logo';
-import { notificationApi } from '@/lib/api';
+import { NotificationsDropdown } from '@/components/layout/notifications-dropdown';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
 import { ROLE_PROFILE_ROUTES, ROLE_REDIRECTS } from '@/types';
@@ -36,7 +35,6 @@ export function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -66,27 +64,6 @@ export function Navbar() {
     document.addEventListener('mousedown', handleOutsideClick);
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      setUnreadCount(0);
-      return;
-    }
-    let mounted = true;
-    notificationApi
-      .list(5)
-      .then((res) => {
-        if (mounted && typeof res.meta?.unreadCount === 'number') {
-          setUnreadCount(res.meta.unreadCount);
-        }
-      })
-      .catch(() => {
-        // Silent background check
-      });
-    return () => {
-      mounted = false;
-    };
-  }, [isAuthenticated, pathname]);
 
   const dashboardHref = user ? ROLE_REDIRECTS[user.role] : '/dashboard';
   const profileHref = user ? ROLE_PROFILE_ROUTES[user.role] : '/dashboard/profile';
@@ -175,18 +152,7 @@ export function Navbar() {
             <div className="h-10 w-36 rounded-sm bg-white/10 animate-pulse" />
           ) : isAuthenticated && user ? (
             <div className="flex items-center gap-2.5">
-              <Link
-                href={dashboardHref}
-                aria-label="Notifications"
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/20 bg-white/5 text-white hover:border-eco-lime hover:bg-white/10 transition-colors"
-              >
-                <Bell className="h-4 w-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-eco-lime px-1 text-[10px] font-extrabold text-forest-deep">
-                    {unreadCount > 9 ? '9+' : unreadCount}
-                  </span>
-                )}
-              </Link>
+              <NotificationsDropdown />
 
               <div className="relative" ref={dropdownRef}>
                 <button

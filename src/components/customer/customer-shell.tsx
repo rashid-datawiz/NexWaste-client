@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { NexWasteLogo } from '@/components/brand/nexwaste-logo';
+import { NotificationsDropdown } from '@/components/layout/notifications-dropdown';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -197,14 +198,17 @@ export function CustomerShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <Link
-            href="/dashboard/request-pickup"
-            className="nw-btn-green !min-h-[38px] !px-3.5 !py-1.5 !text-xs shrink-0"
-          >
-            <PlusCircle className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Request Pickup</span>
-            <span className="sm:hidden">New</span>
-          </Link>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <NotificationsDropdown />
+            <Link
+              href="/dashboard/request-pickup"
+              className="nw-btn-green !min-h-[38px] !px-3.5 !py-1.5 !text-xs shrink-0"
+            >
+              <PlusCircle className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Request Pickup</span>
+              <span className="sm:hidden">New</span>
+            </Link>
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1380px] w-full mx-auto">

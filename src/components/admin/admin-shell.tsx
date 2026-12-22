@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { NexWasteLogo } from '@/components/brand/nexwaste-logo';
+import { NotificationsDropdown } from '@/components/layout/notifications-dropdown';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/providers/auth-provider';
 
@@ -192,6 +193,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-3">
+            <NotificationsDropdown />
             <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-eco-lime/35 bg-white/5 px-3 py-1.5 text-[11px] font-bold text-white/85">
               <span className="h-1.5 w-1.5 rounded-full bg-eco-lime" />
               <span>{user?.email}</span>
