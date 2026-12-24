@@ -115,26 +115,27 @@ export default function OperatorRequestsPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#e2ece5] bg-eco-mist text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-forest">
-                <th className="px-5 py-3.5">Request #</th>
-                <th className="px-5 py-3.5">Customer &amp; Area</th>
-                <th className="px-5 py-3.5">Schedule</th>
-                <th className="px-5 py-3.5">Status</th>
-                <th className="px-5 py-3.5">Payment</th>
-                <th className="px-5 py-3.5 text-right">Action</th>
+                <th className="px-4 py-3.5">Request #</th>
+                <th className="px-4 py-3.5">Customer &amp; Pickup Address</th>
+                <th className="px-4 py-3.5">Categories &amp; Est. Weight</th>
+                <th className="px-4 py-3.5">Schedule</th>
+                <th className="px-4 py-3.5">Status</th>
+                <th className="px-4 py-3.5">Payment</th>
+                <th className="px-4 py-3.5 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#edf3ef] text-sm">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i} className="animate-pulse">
-                    <td colSpan={6} className="px-5 py-4">
+                    <td colSpan={7} className="px-4 py-4">
                       <div className="h-9 rounded-xs bg-eco-mist" />
                     </td>
                   </tr>
                 ))
               ) : requests.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-5 py-14 text-center space-y-2">
+                  <td colSpan={7} className="px-4 py-14 text-center space-y-2">
                     <ClipboardList className="mx-auto h-8 w-8 text-forest-mid/40" />
                     <p className="text-sm font-extrabold text-forest">
                       No assigned collection requests found.
@@ -151,20 +152,49 @@ export default function OperatorRequestsPage() {
                     req.areaId && typeof req.areaId === 'object'
                       ? (req.areaId as ServiceArea)
                       : null;
+                  const totalEstWeightKg = req.items.reduce(
+                    (sum, item) => sum + item.estimatedWeightKg,
+                    0
+                  );
                   return (
                     <tr key={req._id} className="hover:bg-eco-mist/40 text-xs">
-                      <td className="px-5 py-4 font-mono font-extrabold text-forest whitespace-nowrap">
+                      <td className="px-4 py-4 font-mono font-extrabold text-forest whitespace-nowrap">
                         {req.requestNumber}
                       </td>
-                      <td className="px-5 py-4 min-w-[200px]">
+                      <td className="px-4 py-4 min-w-[210px] max-w-[260px]">
                         <p className="font-extrabold text-forest">
                           {customer?.name ?? 'Customer'}
                         </p>
-                        <p className="text-ink-muted truncate">
-                          {area ? `${area.name}, ${area.city}` : req.pickupAddress}
+                        <p className="text-ink-body line-clamp-1">
+                          {req.pickupAddress}
+                        </p>
+                        {area && (
+                          <p className="text-[11px] text-ink-muted">
+                            {area.name}, {area.city}
+                          </p>
+                        )}
+                      </td>
+                      <td className="px-4 py-4 min-w-[180px]">
+                        <div className="flex flex-wrap gap-1 mb-1">
+                          {req.items.slice(0, 2).map((item) => (
+                            <span
+                              key={item._id}
+                              className="rounded-xs border border-[#dce8e0] bg-eco-mist px-1.5 py-0.5 text-[10.5px] font-bold text-forest"
+                            >
+                              {item.categoryNameSnapshot}
+                            </span>
+                          ))}
+                          {req.items.length > 2 && (
+                            <span className="text-[10.5px] font-bold text-ink-muted self-center">
+                              +{req.items.length - 2}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] font-bold text-ink-muted">
+                          Est. {totalEstWeightKg.toFixed(1)} kg
                         </p>
                       </td>
-                      <td className="px-5 py-4 whitespace-nowrap">
+                      <td className="px-4 py-4 whitespace-nowrap">
                         {req.scheduledDate ? (
                           <span className="font-bold text-indigo-700">
                             {new Date(req.scheduledDate).toLocaleDateString()} ·{' '}
@@ -176,13 +206,13 @@ export default function OperatorRequestsPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-4">
                         <RequestStatusBadge status={req.status} />
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-4 py-4">
                         <PaymentStatusBadge status={req.paymentStatus} />
                       </td>
-                      <td className="px-5 py-4 text-right whitespace-nowrap">
+                      <td className="px-4 py-4 text-right whitespace-nowrap">
                         <Link
                           href={`/operator/requests/${req._id}`}
                           className="inline-flex items-center gap-1 rounded-xs bg-forest px-3 py-1.5 font-extrabold text-white hover:bg-forest-deep transition-colors"

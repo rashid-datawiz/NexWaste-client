@@ -31,6 +31,7 @@ export default function CustomerRequestsPage() {
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<RequestStatus | ''>('');
+  const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [page, setPage] = useState(1);
 
   const loadRequests = useCallback(async () => {
@@ -40,7 +41,7 @@ export default function CustomerRequestsPage() {
         search: search.trim() || undefined,
         status: statusFilter,
         sortBy: 'createdAt',
-        sortOrder: 'desc',
+        sortOrder,
         page,
         limit: 10,
       });
@@ -55,7 +56,7 @@ export default function CustomerRequestsPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter, page]);
+  }, [search, statusFilter, sortOrder, page]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -116,6 +117,18 @@ export default function CustomerRequestsPage() {
               {s.replace(/_/g, ' ')}
             </option>
           ))}
+        </select>
+        <select
+          aria-label="Sort by request date"
+          value={sortOrder}
+          onChange={(e) => {
+            setPage(1);
+            setSortOrder(e.target.value as 'desc' | 'asc');
+          }}
+          className="nw-input !min-h-[42px] sm:w-44"
+        >
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
         </select>
       </div>
 
